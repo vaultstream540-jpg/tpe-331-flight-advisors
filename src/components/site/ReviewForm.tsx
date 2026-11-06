@@ -29,7 +29,7 @@ export function ReviewForm() {
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fd = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
-    if (fd.website || Date.now() - started.current < 3000) { setDone(true); return; }
+    if (fd["website"] || Date.now() - started.current < 3000) { setDone(true); return; }
     const parsed = schema.safeParse({ ...fd, rating });
     if (!parsed.success) {
       const errs: Record<string, string> = {};
