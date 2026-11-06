@@ -14,16 +14,228 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      enquiries: {
+        Row: {
+          aircraft_location: string
+          aircraft_type: string
+          company: string | null
+          consultation_method: string
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          message: string
+          phone: string
+          service_required: string
+          source: string
+          status: string
+        }
+        Insert: {
+          aircraft_location?: string
+          aircraft_type?: string
+          company?: string | null
+          consultation_method?: string
+          created_at?: string
+          email: string
+          full_name: string
+          id?: string
+          message: string
+          phone?: string
+          service_required?: string
+          source?: string
+          status?: string
+        }
+        Update: {
+          aircraft_location?: string
+          aircraft_type?: string
+          company?: string | null
+          consultation_method?: string
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          message?: string
+          phone?: string
+          service_required?: string
+          source?: string
+          status?: string
+        }
+        Relationships: []
+      }
+      reviews: {
+        Row: {
+          aircraft_type: string | null
+          body: string
+          company: string | null
+          created_at: string
+          customer_name: string
+          email: string
+          featured: boolean
+          id: string
+          rating: number
+          review_date: string
+          service_received: string
+          status: string
+        }
+        Insert: {
+          aircraft_type?: string | null
+          body: string
+          company?: string | null
+          created_at?: string
+          customer_name: string
+          email: string
+          featured?: boolean
+          id?: string
+          rating: number
+          review_date?: string
+          service_received: string
+          status?: string
+        }
+        Update: {
+          aircraft_type?: string | null
+          body?: string
+          company?: string | null
+          created_at?: string
+          customer_name?: string
+          email?: string
+          featured?: boolean
+          id?: string
+          rating?: number
+          review_date?: string
+          service_received?: string
+          status?: string
+        }
+        Relationships: []
+      }
+      service_categories: {
+        Row: {
+          created_at: string
+          description: string
+          id: string
+          image_key: string
+          sort_order: number
+          title: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string
+          id?: string
+          image_key?: string
+          sort_order?: number
+          title: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          id?: string
+          image_key?: string
+          sort_order?: number
+          title?: string
+        }
+        Relationships: []
+      }
+      services: {
+        Row: {
+          category_id: string
+          created_at: string
+          description: string
+          id: string
+          name: string
+          sort_order: number
+        }
+        Insert: {
+          category_id: string
+          created_at?: string
+          description?: string
+          id?: string
+          name: string
+          sort_order?: number
+        }
+        Update: {
+          category_id?: string
+          created_at?: string
+          description?: string
+          id?: string
+          name?: string
+          sort_order?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "services_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "service_categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      site_settings: {
+        Row: {
+          key: string
+          updated_at: string
+          value: Json
+        }
+        Insert: {
+          key: string
+          updated_at?: string
+          value?: Json
+        }
+        Update: {
+          key?: string
+          updated_at?: string
+          value?: Json
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      admin_exists: { Args: never; Returns: boolean }
+      claim_first_admin: { Args: never; Returns: boolean }
+      get_public_reviews: {
+        Args: { _featured_only?: boolean }
+        Returns: {
+          aircraft_type: string
+          body: string
+          company: string
+          customer_name: string
+          featured: boolean
+          id: string
+          rating: number
+          review_date: string
+          service_received: string
+        }[]
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +362,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin"],
+    },
   },
 } as const
