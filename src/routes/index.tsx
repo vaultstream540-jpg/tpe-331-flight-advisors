@@ -1,23 +1,116 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { Award, GraduationCap, MapPinned, Plane, Settings2, Wrench, ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { reviewsQuery, useSite } from "@/lib/site";
+import { resolveImage, IMAGE_LIBRARY } from "@/lib/images";
+import { pageHead } from "@/lib/seo";
+import { SectionHeading } from "@/components/site/PageHero";
+import { ReviewCard } from "@/components/site/ReviewCard";
+import { CtaBand } from "@/components/site/CtaBand";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => pageHead(
+    "TPE 331 Engine Consulting & Troubleshooting | TPE 331 CONSULTING",
+    "Specialist TPE 331 engine consulting, troubleshooting, inspections and pre-purchase technical consultation. 40+ years aviation experience. Sebastian, Florida — serving the US and Europe.",
+  ),
+  loader: ({ context }) => context.queryClient.ensureQueryData(reviewsQuery(true)),
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+const HIGHLIGHTS = [
+  { icon: Award, big: "40+", text: "Years of Aviation Experience" },
+  { icon: GraduationCap, big: "A&P", text: "FAA Airframe and Powerplant (A&P) Licensed Professional" },
+  { icon: Settings2, big: "25", text: "Years Building New and Overhauling Turboprop Engines" },
+  { icon: Wrench, big: "20", text: "Years of Specialized TPE 331 Experience" },
+  { icon: Plane, big: "TPE 331", text: "Aircraft Equipped with TPE 331 Engines" },
+  { icon: MapPinned, big: "On-Site", text: "On-Site Technical Services Available" },
+];
+
+function Home() {
+  const { home, sections, categories } = useSite();
+  const { data: featured } = useSuspenseQuery(reviewsQuery(true));
+  const hero = resolveImage(home.hero_image, "hero");
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <section className="relative isolate min-h-[88vh] overflow-hidden bg-navy-deep text-navy-foreground">
+        <img src={hero.src} alt={hero.alt} className="absolute inset-0 -z-10 h-full w-full object-cover" width={1920} height={1088} fetchPriority="high" />
+        <div className="absolute inset-0 -z-10 bg-hero-overlay" />
+        <div className="mx-auto flex min-h-[88vh] max-w-7xl flex-col justify-end px-5 pb-20 pt-32">
+          <p className="eyebrow animate-rise">Expertise. Precision. Aviation Excellence.</p>
+          <h1 className="mt-5 animate-rise text-5xl font-semibold tracking-wide md:text-7xl">{home.heading || "TPE 331 CONSULTING"}</h1>
+          <p className="mt-5 max-w-3xl animate-rise font-display text-2xl leading-snug text-navy-foreground/95 md:text-3xl">{home.headline}</p>
+          <p className="mt-5 max-w-2xl animate-rise text-silver">{home.supporting}</p>
+          <div className="mt-9 flex animate-rise flex-wrap gap-3">
+            <Button asChild variant="gold" size="xl"><Link to="/contact">Request a Consultation</Link></Button>
+            <Button asChild variant="outlineLight" size="xl"><Link to="/services">Explore Our Services</Link></Button>
+            <Button asChild variant="outlineLight" size="xl"><Link to="/about">About Our Expertise</Link></Button>
+            <Button asChild variant="outlineLight" size="xl"><Link to="/contact">Contact Us</Link></Button>
+          </div>
+        </div>
+      </section>
+
+      {sections.show_highlights && (
+        <section className="border-b bg-card">
+          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px bg-border md:grid-cols-3 lg:grid-cols-6">
+            {HIGHLIGHTS.map((h) => (
+              <div key={h.text} className="bg-card p-6 text-center">
+                <h.icon className="mx-auto h-6 w-6 text-gold" />
+                <p className="mt-3 font-display text-3xl font-semibold text-primary">{h.big}</p>
+                <p className="mt-1 text-xs leading-snug text-muted-foreground">{h.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="mx-auto max-w-7xl px-5 py-24">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <SectionHeading eyebrow="What we do" title="Specialist support for TPE 331 engines" />
+          <Button asChild variant="link"><Link to="/services">All services <ArrowRight /></Link></Button>
+        </div>
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {categories.slice(0, 6).map((c) => {
+            const img = resolveImage(c.image_key, "engine");
+            return (
+              <Link key={c.id} to="/services" hash={c.id} className="group overflow-hidden rounded-lg border bg-card shadow-elegant transition-transform hover:-translate-y-1">
+                <div className="aspect-[16/10] overflow-hidden"><img src={img.src} alt={img.alt} loading="lazy" width={1600} height={1072} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" /></div>
+                <div className="p-6"><h3 className="text-2xl font-semibold text-primary">{c.title}</h3><p className="mt-2 text-sm text-muted-foreground">{c.description}</p></div>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="bg-secondary">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 lg:grid-cols-2">
+          <img src={IMAGE_LIBRARY.inspection.src} alt={IMAGE_LIBRARY.inspection.alt} loading="lazy" width={1600} height={1072} className="rounded-lg shadow-elegant" />
+          <div>
+            <SectionHeading eyebrow="Wherever your aircraft is" title="On-site visits and remote consultation" intro="We travel to customer facilities and designated aircraft locations, and provide remote technical consultation for owners and operators worldwide — including Europe." />
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild variant="navy" size="xl"><Link to="/on-site-services">On-Site Services</Link></Button>
+              <Button asChild variant="outline" size="xl"><Link to="/remote-consultation">Remote Consultation</Link></Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {sections.show_featured_reviews && (
+        <section className="mx-auto max-w-7xl px-5 py-24">
+          <SectionHeading center eyebrow="Customer reviews" title="What our customers say" />
+          {featured.length > 0 ? (
+            <div className="mt-12 grid gap-6 md:grid-cols-3">{featured.slice(0, 3).map((r) => <ReviewCard key={r.id} r={r} />)}</div>
+          ) : (
+            <p className="mx-auto mt-8 max-w-xl text-center text-muted-foreground">Genuine reviews from our customers will appear here once published.</p>
+          )}
+          <div className="mt-10 flex justify-center gap-3">
+            <Button asChild variant="gold" size="xl"><Link to="/reviews" hash="share">Share Your Experience</Link></Button>
+            <Button asChild variant="outline" size="xl"><Link to="/reviews">Read Reviews</Link></Button>
+          </div>
+        </section>
+      )}
+
+      {sections.show_cta && <CtaBand />}
+    </>
   );
 }
