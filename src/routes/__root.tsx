@@ -9,6 +9,11 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { useRouterState } from "@tanstack/react-router";
+import { Toaster } from "@/components/ui/sonner";
+import { Header } from "@/components/site/Header";
+import { Footer } from "@/components/site/Footer";
+import { siteQuery } from "@/lib/site";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -78,14 +83,30 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "TPE 331 CONSULTING | TPE 331 Engine Technical Consultation" },
+      { name: "description", content: "Specialist TPE 331 turboprop engine consulting, troubleshooting, inspections and pre-purchase technical consultation from Sebastian, Florida." },
+      { name: "author", content: "TPE 331 CONSULTING" },
+      { name: "theme-color", content: "#0f1a33" },
+      { property: "og:site_name", content: "TPE 331 CONSULTING" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          name: "TPE 331 CONSULTING",
+          slogan: "Expertise. Precision. Aviation Excellence.",
+          description: "Technical consultation for TPE 331 turboprop engines and aircraft equipped with TPE 331 engines.",
+          email: "scottloudon@yahoo.com",
+          telephone: "+1-772-571-7616",
+          address: { "@type": "PostalAddress", addressLocality: "Sebastian", addressRegion: "FL", addressCountry: "US" },
+          areaServed: ["United States", "Europe", "Worldwide"],
+          knowsAbout: ["TPE 331 engines", "Turboprop engine troubleshooting", "Pre-purchase aircraft technical consultation"],
+        }),
+      },
     ],
     links: [
       {
@@ -93,8 +114,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" },
     ],
   }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(siteQuery),
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
@@ -117,11 +142,20 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      {isAdmin ? <Outlet /> : (
+        <div className="flex min-h-screen flex-col">
+          <Header />
+          <main className="flex-1"><Outlet /></main>
+          <Footer />
+        </div>
+      )}
+      <Toaster richColors position="top-center" />
     </QueryClientProvider>
   );
 }
