@@ -24,7 +24,7 @@ export const getSiteContent = createServerFn({ method: "GET" }).handler(async ()
     sb.from("service_categories").select("id, title, description, image_key, sort_order").order("sort_order"),
     sb.from("services").select("id, category_id, name, description, sort_order").order("sort_order"),
   ]);
-  const map: Record<string, unknown> = {};
+  const map: Record<string, any> = {};
   for (const r of settings.data ?? []) map[r.key] = r.value;
   return {
     settings: map,

@@ -32,7 +32,7 @@ export function EnquiryForm({ source = "contact", defaultService = "", defaultMe
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fd = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
-    if (fd.website || Date.now() - started.current < 3000) { setDone(true); return; } // spam trap
+    if (fd["website"] || Date.now() - started.current < 3000) { setDone(true); return; } // spam trap
     const parsed = schema.safeParse(fd);
     if (!parsed.success) {
       const errs: Record<string, string> = {};
@@ -58,30 +58,30 @@ export function EnquiryForm({ source = "contact", defaultService = "", defaultMe
   return (
     <form onSubmit={onSubmit} noValidate className="grid gap-5 rounded-lg border bg-card p-6 shadow-elegant md:grid-cols-2 md:p-9">
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
-      <F error={errors.full_name} name="full_name" label="Full name *"><Input id="full_name" name="full_name" autoComplete="name" maxLength={100} /></F>
-      <F error={errors.email} name="email" label="Email address *"><Input id="email" name="email" type="email" autoComplete="email" maxLength={255} /></F>
-      <F error={errors.phone} name="phone" label="Phone number"><Input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={40} /></F>
-      <F error={errors.company} name="company" label="Company name (optional)"><Input id="company" name="company" maxLength={120} /></F>
-      <F error={errors.aircraft_type} name="aircraft_type" label="Aircraft type"><Input id="aircraft_type" name="aircraft_type" placeholder="e.g. MU-2B, Turbo Commander" maxLength={120} /></F>
-      <F error={errors.aircraft_location} name="aircraft_location" label="Aircraft location"><Input id="aircraft_location" name="aircraft_location" placeholder="City, State / Country" maxLength={160} /></F>
-      <F error={errors.service_required} name="service_required" label="Service required *">
+      <F error={errors["full_name"]} name="full_name" label="Full name *"><Input id="full_name" name="full_name" autoComplete="name" maxLength={100} /></F>
+      <F error={errors["email"]} name="email" label="Email address *"><Input id="email" name="email" type="email" autoComplete="email" maxLength={255} /></F>
+      <F error={errors["phone"]} name="phone" label="Phone number"><Input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={40} /></F>
+      <F error={errors["company"]} name="company" label="Company name (optional)"><Input id="company" name="company" maxLength={120} /></F>
+      <F error={errors["aircraft_type"]} name="aircraft_type" label="Aircraft type"><Input id="aircraft_type" name="aircraft_type" placeholder="e.g. MU-2B, Turbo Commander" maxLength={120} /></F>
+      <F error={errors["aircraft_location"]} name="aircraft_location" label="Aircraft location"><Input id="aircraft_location" name="aircraft_location" placeholder="City, State / Country" maxLength={160} /></F>
+      <F error={errors["service_required"]} name="service_required" label="Service required *">
         <select id="service_required" name="service_required" defaultValue={defaultService} className={selectCls}>
           <option value="">Select a service…</option>
           {SERVICE_OPTIONS.map((s) => <option key={s}>{s}</option>)}
         </select>
       </F>
-      <F error={errors.consultation_method} name="consultation_method" label="Preferred consultation method">
+      <F error={errors["consultation_method"]} name="consultation_method" label="Preferred consultation method">
         <select id="consultation_method" name="consultation_method" defaultValue={defaultMethod} className={selectCls}>
           <option value="">No preference</option>
           {["Phone call", "Email", "Video call", "On-site visit", "WhatsApp"].map((s) => <option key={s}>{s}</option>)}
         </select>
       </F>
-      <div className="md:col-span-2"><F error={errors.message} name="message" label="Message *"><Textarea id="message" name="message" rows={6} maxLength={3000} placeholder="Describe the engine or aircraft issue, symptoms, and what you need help with." /></F></div>
+      <div className="md:col-span-2"><F error={errors["message"]} name="message" label="Message *"><Textarea id="message" name="message" rows={6} maxLength={3000} placeholder="Describe the engine or aircraft issue, symptoms, and what you need help with." /></F></div>
       <div className="md:col-span-2"><Button type="submit" variant="navy" size="xl" disabled={busy} className="w-full md:w-auto">{busy ? "Sending…" : "Send Enquiry"}</Button></div>
     </form>
   );
 }
 
-function F({ name, label, error, children }: { name: string; label: string; error?: string; children: React.ReactNode }) {
+function F({ name, label, error, children }: { name: string; label: string; error?: string | undefined; children: React.ReactNode }) {
   return <div className="space-y-1.5"><Label htmlFor={name}>{label}</Label>{children}{error && <p className="text-xs text-destructive">{error}</p>}</div>;
 }
