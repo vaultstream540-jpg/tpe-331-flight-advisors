@@ -1,0 +1,87 @@
+import { useRef, useState } from "react";
+import { z } from "zod";
+import { toast } from "sonner";
+import { CheckCircle2 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { SERVICE_OPTIONS } from "@/lib/site";
+
+const schema = z.object({
+  full_name: z.string().trim().min(1, "Please enter your name").max(100),
+  email: z.string().trim().email("Please enter a valid email").max(255),
+  phone: z.string().trim().max(40).regex(/^[0-9+()\-.\s]*$/, "Use digits and + ( ) - only"),
+  company: z.string().trim().max(120),
+  aircraft_type: z.string().trim().max(120),
+  aircraft_location: z.string().trim().max(160),
+  service_required: z.string().trim().min(1, "Please choose a service").max(160),
+  consultation_method: z.string().trim().max(60),
+  message: z.string().trim().min(10, "Please write at least 10 characters").max(3000),
+});
+
+const selectCls = "flex h-10 w-full rounded-md border border-input bg-card px-3 text-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring";
+
+export function EnquiryForm({ source = "contact", defaultService = "", defaultMethod = "" }: { source?: string; defaultService?: string; defaultMethod?: string }) {
+  const started = useRef(Date.now());
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(false);
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const fd = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+    if (fd.website || Date.now() - started.current < 3000) { setDone(true); return; } // spam trap
+    const parsed = schema.safeParse(fd);
+    if (!parsed.success) {
+      const errs: Record<string, string> = {};
+      parsed.error.issues.forEach((i) => (errs[String(i.path[0])] = i.message));
+      setErrors(errs); return;
+    }
+    setErrors({}); setBusy(true);
+    const v = parsed.data;
+    const { error } = await supabase.from("enquiries").insert({ ...v, company: v.company || null, source });
+    setBusy(false);
+    if (error) { toast.error(error.message.includes("Too many") ? error.message : "Sorry, your enquiry could not be sent. Please email or call us."); return; }
+    setDone(true);
+  }
+
+  if (done) return (
+    <div className="rounded-lg border bg-card p-10 text-center shadow-elegant">
+      <CheckCircle2 className="mx-auto h-12 w-12 text-gold" />
+      <h3 className="mt-4 text-3xl font-semibold text-primary">Thank you — enquiry received</h3>
+      <p className="mt-3 text-muted-foreground">We will review your request and respond as soon as possible.</p>
+    </div>
+  );
+
+  const F = ({ name, label, children }: { name: string; label: string; children: React.ReactNode }) => (
+    <div className="space-y-1.5"><Label htmlFor={name}>{label}</Label>{children}{errors[name] && <p className="text-xs text-destructive">{errors[name]}</p>}</div>
+  );
+
+  return (
+    <form onSubmit={onSubmit} noValidate className="grid gap-5 rounded-lg border bg-card p-6 shadow-elegant md:grid-cols-2 md:p-9">
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+      <F name="full_name" label="Full name *"><Input id="full_name" name="full_name" autoComplete="name" maxLength={100} /></F>
+      <F name="email" label="Email address *"><Input id="email" name="email" type="email" autoComplete="email" maxLength={255} /></F>
+      <F name="phone" label="Phone number"><Input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={40} /></F>
+      <F name="company" label="Company name (optional)"><Input id="company" name="company" maxLength={120} /></F>
+      <F name="aircraft_type" label="Aircraft type"><Input id="aircraft_type" name="aircraft_type" placeholder="e.g. MU-2B, Turbo Commander" maxLength={120} /></F>
+      <F name="aircraft_location" label="Aircraft location"><Input id="aircraft_location" name="aircraft_location" placeholder="City, State / Country" maxLength={160} /></F>
+      <F name="service_required" label="Service required *">
+        <select id="service_required" name="service_required" defaultValue={defaultService} className={selectCls}>
+          <option value="">Select a service…</option>
+          {SERVICE_OPTIONS.map((s) => <option key={s}>{s}</option>)}
+        </select>
+      </F>
+      <F name="consultation_method" label="Preferred consultation method">
+        <select id="consultation_method" name="consultation_method" defaultValue={defaultMethod} className={selectCls}>
+          <option value="">No preference</option>
+          {["Phone call", "Email", "Video call", "On-site visit", "WhatsApp"].map((s) => <option key={s}>{s}</option>)}
+        </select>
+      </F>
+      <div className="md:col-span-2"><F name="message" label="Message *"><Textarea id="message" name="message" rows={6} maxLength={3000} placeholder="Describe the engine or aircraft issue, symptoms, and what you need help with." /></F></div>
+      <div className="md:col-span-2"><Button type="submit" variant="navy" size="xl" disabled={busy} className="w-full md:w-auto">{busy ? "Sending…" : "Send Enquiry"}</Button></div>
+    </form>
+  );
+}
