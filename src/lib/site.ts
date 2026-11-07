@@ -23,11 +23,11 @@ export function useSite() {
   const { data } = useSuspenseQuery(siteQuery);
   const s = data.settings as Record<string, any>;
   return {
-    business: { ...DEFAULT_BUSINESS, ...(s.business ?? {}) } as Business,
-    home: (s.home ?? {}) as HomeContent,
-    about: (s.about ?? {}) as AboutContent,
-    seo: (s.seo ?? {}) as SeoContent,
-    sections: { show_highlights: true, show_featured_reviews: true, show_cta: true, ...(s.sections ?? {}) } as Sections,
+    business: { ...DEFAULT_BUSINESS, ...(s['business'] ?? {}) } as Business,
+    home: (s['home'] ?? {}) as HomeContent,
+    about: (s['about'] ?? {}) as AboutContent,
+    seo: (s['seo'] ?? {}) as SeoContent,
+    sections: { show_highlights: true, show_featured_reviews: true, show_cta: true, ...(s['sections'] ?? {}) } as Sections,
     categories: data.categories,
   };
 }

@@ -5,6 +5,7 @@ import { IMAGE_LIBRARY, resolveImage } from "@/lib/images";
 import { pageHead } from "@/lib/seo";
 import { PageHero, SectionHeading } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
+import { AircraftExperience } from "@/components/site/AircraftExperience";
 
 export const Route = createFileRoute("/about")({
   head: () => pageHead("About Us | TPE 331 CONSULTING — 40+ Years Aviation Experience", "FAA A&P licensed professional with 40+ years in aviation, 25 years building and overhauling turboprop engines and 20 years specializing in TPE 331 engines."),
@@ -49,6 +50,7 @@ function About() {
       <section className="mx-auto max-w-7xl px-5 py-24">
         <SectionHeading eyebrow="Our commitment" title="Dependable support. Precision. Safety." intro="Every consultation is approached with the care of someone who has built, overhauled and flown behind these engines for decades — giving owners, operators and buyers clear, honest technical guidance." />
       </section>
+      <AircraftExperience />
       <CtaBand />
     </>
   );
