@@ -1,32 +1,33 @@
-import merlinAsset from "@/assets/fairchild-merlin-iiic.jpg.asset.json";
-import commanderAsset from "@/assets/twin-commander-690b.jpg.asset.json";
-import mu2Asset from "@/assets/mitsubishi-mu2.jpg.asset.json";
+import merlinAsset from "@/assets/fairchild-merlin-user.jpeg.asset.json";
+import commanderAsset from "@/assets/twin-commander-user.jpeg.asset.json";
+import mu2Asset from "@/assets/mitsubishi-mu2-ramp.jpeg.asset.json";
+import mu2SunsetAsset from "@/assets/mitsubishi-mu2-sunset.jpeg.asset.json";
+import commanderRampAsset from "@/assets/twin-commander-ramp.jpeg.asset.json";
+import mu2FlightAsset from "@/assets/mitsubishi-mu2-flight.jpeg.asset.json";
 
-const merlin = { src: merlinAsset.url, label: "Fairchild Swearingen Merlin IIIC", alt: "Fairchild Swearingen SA227-TT Merlin IIIC VH-RCI taxiing at Sydney Airport" };
-const commander = { src: commanderAsset.url, label: "Twin Commander 690B", alt: "Rockwell 690B Turbo Commander CS-ASA on the ramp at Faro Airport" };
-const mu2 = { src: mu2Asset.url, label: "Mitsubishi MU-2", alt: "Mitsubishi MU-2 N59KS inside a hangar at Canton Cherokee County Airport" };
+const merlin = { src: merlinAsset.url, label: "Fairchild Swearingen Merlin", alt: "Fairchild Swearingen Merlin F-GGVG taxiing on an airport ramp" };
+const commander = { src: commanderAsset.url, label: "Aero Commander / Twin Commander", alt: "Turboprop Twin Commander parked outside a hangar" };
+const mu2 = { src: mu2Asset.url, label: "Mitsubishi MU-2", alt: "Mitsubishi MU-2 with wingtip fuel tanks parked on an airport ramp" };
+const mu2Sunset = { src: mu2SunsetAsset.url, label: "Mitsubishi MU-2", alt: "Mitsubishi MU-2 on an airport ramp at sunset" };
+const commanderRamp = { src: commanderRampAsset.url, label: "Aero Commander / Twin Commander", alt: "Red and white turboprop Twin Commander outside a maintenance hangar" };
+const mu2Flight = { src: mu2FlightAsset.url, label: "Mitsubishi MU-2", alt: "Mitsubishi MU-2 flying above mountainous terrain" };
 
 export const AIRCRAFT_PHOTOS = [merlin, commander, mu2];
-export const PHOTO_CREDITS = [
-  { model: merlin.label, author: "YSSYguy", source: "https://commons.wikimedia.org/wiki/File:Fairchild_SA227-TT_Merlin_IIIC_VH-RCI.jpg", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/", changes: "Resized and compressed; displayed with cropping and overlays." },
-  { model: commander.label, author: "Pedro Aragão", source: "https://commons.wikimedia.org/wiki/File:Rockwell_690B_Turbo_Commander,_Avialgarve_JP5974466.jpg", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/", changes: "Displayed with cropping and overlays." },
-  { model: mu2.label, author: "wiltshirespotter", source: "https://commons.wikimedia.org/wiki/File:N59KS_(19369188488).jpg", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/", changes: "Displayed with cropping and overlays." },
-];
-
-export const IMAGE_LIBRARY: Record<string, { src: string; label: string; alt: string }> = {
-  merlin, commander, mu2,
+export const IMAGE_LIBRARY = {
+  merlin, commander, mu2, mu2Sunset, commanderRamp, mu2Flight,
   // Preserve stored library keys while replacing all unverified legacy imagery.
   hero: merlin,
   engine: merlin,
   inspection: commander,
-  cockpit: mu2,
-  hangar: mu2,
-  aircraft: commander,
+  cockpit: mu2Sunset,
+  hangar: commanderRamp,
+  aircraft: mu2Flight,
 };
 
 /** Resolve a stored image value: a library key or an https URL. */
 export function resolveImage(value: string | undefined | null, fallbackKey: string) {
-  if (value && /^https:\/\//.test(value)) return { src: value, alt: IMAGE_LIBRARY[fallbackKey]?.alt ?? "" };
-  const key = value && IMAGE_LIBRARY[value] ? value : fallbackKey;
-  return IMAGE_LIBRARY[key];
+  const isLibraryKey = (key: string): key is keyof typeof IMAGE_LIBRARY => Object.hasOwn(IMAGE_LIBRARY, key);
+  const fallback = isLibraryKey(fallbackKey) ? IMAGE_LIBRARY[fallbackKey] : merlin;
+  if (value && /^https:\/\//.test(value)) return { src: value, alt: "Aircraft photograph" };
+  return value && isLibraryKey(value) ? IMAGE_LIBRARY[value] : fallback;
 }

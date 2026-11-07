@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { COMPLIANCE_NOTE, telHref, useSite } from "@/lib/site";
 import { NAV } from "./Header";
-import { PHOTO_CREDITS } from "@/lib/images";
 
 export function Footer() {
   const { business } = useSite();
@@ -37,14 +36,6 @@ export function Footer() {
         <div className="mx-auto max-w-7xl px-5 py-6 text-xs leading-relaxed text-silver/70">
           <p>{COMPLIANCE_NOTE}</p>
           <p className="mt-3">© {new Date().getFullYear()} {business.name}. All rights reserved.</p>
-          <details className="mt-4">
-            <summary className="cursor-pointer hover:text-gold">Aircraft photo credits & licenses</summary>
-            <ul className="mt-3 space-y-2">
-              {PHOTO_CREDITS.map((credit) => <li key={credit.model}>
-                {credit.model} — <a href={credit.source} target="_blank" rel="noreferrer" className="underline hover:text-gold">{credit.author} / Wikimedia Commons</a>. <a href={credit.licenseUrl} target="_blank" rel="noreferrer" className="underline hover:text-gold">{credit.license}</a>. {credit.changes} Photo adaptations remain under the linked license.
-              </li>)}
-            </ul>
-          </details>
         </div>
       </div>
     </footer>

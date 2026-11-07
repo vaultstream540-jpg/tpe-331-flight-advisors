@@ -10,7 +10,7 @@ describe("Verified aircraft photo selection", () => {
     expect(AIRCRAFT_PHOTOS.map((photo) => photo.src)).toContain(IMAGE_LIBRARY.mu2.src);
   });
   it("replaces every legacy generic-aircraft key with a verified photograph", () => {
-    const verified = AIRCRAFT_PHOTOS.map((photo) => photo.src);
+    const verified = ["merlin", "commander", "mu2", "mu2Sunset", "commanderRamp", "mu2Flight"].map((key) => resolveImage(key, "hero").src);
     for (const key of ["hero", "engine", "inspection", "cockpit", "hangar", "aircraft"]) {
       expect(verified).toContain(resolveImage(key, "hero").src);
     }

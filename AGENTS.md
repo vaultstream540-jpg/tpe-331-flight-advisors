@@ -29,4 +29,4 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-- Keep verified aircraft photographs and their source/license credits together in the shared image library; alias legacy content keys to verified photos so stored page settings cannot revive generic bundled imagery.
+- Keep aircraft photographs in the shared image library as CDN pointers; alias legacy content keys to verified aircraft photos so stored page settings cannot revive generic bundled imagery. User-supplied photos take priority; track attribution with any third-party photos used.
