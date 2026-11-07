@@ -34,7 +34,7 @@ function Home() {
   return (
     <>
       <section className="relative isolate overflow-hidden bg-navy-deep text-navy-foreground">
-        <img src={hero.src} alt={hero.alt} className="absolute inset-x-0 top-0 -z-10 h-auto w-full md:h-full md:object-cover" width={1920} height={1280} fetchPriority="high" />
+        <img src={hero.src} alt={hero.alt} className="absolute inset-x-0 top-0 -z-10 h-auto w-full" width={1290} height={716} fetchPriority="high" />
         <div className="absolute inset-0 -z-10 bg-hero-overlay" />
         <div className="mx-auto flex max-w-7xl flex-col justify-end px-5 pb-12 pt-72 md:min-h-[780px] md:pb-16 md:pt-96">
           <p className="eyebrow animate-rise">Expertise. Precision. Aviation Excellence.</p>
@@ -103,7 +103,7 @@ function Home() {
           ) : (
             <p className="mx-auto mt-8 max-w-xl text-center text-muted-foreground">Genuine reviews from our customers will appear here once published.</p>
           )}
-          <div className="mt-10 flex justify-center gap-3">
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
             <Button asChild variant="gold" size="xl"><Link to="/reviews" hash="share">Share Your Experience</Link></Button>
             <Button asChild variant="outline" size="xl"><Link to="/reviews">Read Reviews</Link></Button>
           </div>
