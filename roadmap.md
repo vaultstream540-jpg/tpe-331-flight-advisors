@@ -12,3 +12,10 @@
 - [x] Keyword research: what the site could realistically rank for (Semrush, US market).
 - [x] Report delivered: current state, fixes, realistic ranking targets.
 - [ ] Sitemap — deferred until the site is published at a public URL (preview URLs are not indexed); add /sitemap.xml + Sitemap directive at publish time.
+
+# Visitor Q&A and lead notifications
+
+- [ ] Add website-grounded AI Gateway Q&A with browser-saved threads and enquiry links.
+- [ ] Verify answers, thread switching, restoration and mobile layout.
+- [ ] Connect Slack and select the lead notification channel.
+- [ ] Send every new enquiry to Slack after saving it; verify delivery.
