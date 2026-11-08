@@ -4,3 +4,11 @@
 - [x] Replace generic aircraft imagery and add aircraft experience photographs with model labels.
 - [x] Verify photo loading and framing on all eight pages on desktop and mobile; four tests passed.
 - [x] Review uploaded aircraft photographs and incorporate six suitable images without guessing exact variants.
+
+# Search visibility review (Google + AI search)
+
+- [x] Run SEO foundations scan and read findings — titles, descriptions, social previews, icon, viewport all pass.
+- [x] Fix on-page issues — created public/robots.txt (allow all, disallow /admin); finding marked fixed.
+- [x] Keyword research: what the site could realistically rank for (Semrush, US market).
+- [x] Report delivered: current state, fixes, realistic ranking targets.
+- [ ] Sitemap — deferred until the site is published at a public URL (preview URLs are not indexed); add /sitemap.xml + Sitemap directive at publish time.
