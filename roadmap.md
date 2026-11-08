@@ -7,7 +7,8 @@
 
 # Search visibility review (Google + AI search)
 
-- [ ] Run SEO foundations scan and read findings.
-- [ ] Fix on-page issues (robots.txt missing; check per-page titles/descriptions/OG tags).
-- [ ] Keyword research: what the site could realistically rank for (Semrush).
-- [ ] Report: current state, fixes applied, realistic ranking targets. Note: site is not published and has no domain, so Google index data (Search Console/Semrush domain tools) is unavailable until publish.
+- [x] Run SEO foundations scan and read findings — titles, descriptions, social previews, icon, viewport all pass.
+- [x] Fix on-page issues — created public/robots.txt (allow all, disallow /admin); finding marked fixed.
+- [x] Keyword research: what the site could realistically rank for (Semrush, US market).
+- [x] Report delivered: current state, fixes, realistic ranking targets.
+- [ ] Sitemap — deferred until the site is published at a public URL (preview URLs are not indexed); add /sitemap.xml + Sitemap directive at publish time.
