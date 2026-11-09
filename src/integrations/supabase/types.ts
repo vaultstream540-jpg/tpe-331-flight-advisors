@@ -14,6 +14,48 @@ export type Database = {
   }
   public: {
     Tables: {
+      consultation_bookings: {
+        Row: {
+          created_at: string
+          email: string
+          ends_at: string
+          full_name: string
+          google_event_id: string | null
+          id: string
+          meet_url: string | null
+          message: string
+          request_id: string
+          starts_at: string
+          status: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          ends_at: string
+          full_name: string
+          google_event_id?: string | null
+          id?: string
+          meet_url?: string | null
+          message?: string
+          request_id: string
+          starts_at: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          ends_at?: string
+          full_name?: string
+          google_event_id?: string | null
+          id?: string
+          meet_url?: string | null
+          message?: string
+          request_id?: string
+          starts_at?: string
+          status?: string
+        }
+        Relationships: []
+      }
       enquiries: {
         Row: {
           aircraft_location: string
@@ -232,6 +274,17 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      reserve_consultation: {
+        Args: {
+          _email: string
+          _ends_at: string
+          _full_name: string
+          _message: string
+          _request_id: string
+          _starts_at: string
+        }
+        Returns: string
       }
     }
     Enums: {
