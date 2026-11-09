@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { telHref, waHref, useSite } from "@/lib/site";
 import { IMAGE_LIBRARY } from "@/lib/images";
@@ -25,6 +26,7 @@ function Contact() {
           <a className="flex gap-3 hover:text-gold" href={`mailto:${business.email}`}><Mail className="h-5 w-5 text-gold" />{business.email}</a>
           <a className="flex gap-3 hover:text-gold" href={telHref(business.phone)}><Phone className="h-5 w-5 text-gold" />{business.phone}</a>
           {business.whatsapp && <a className="block font-semibold text-gold" href={waHref(business.whatsapp)} target="_blank" rel="noreferrer">Message on WhatsApp</a>}
+          <Button asChild variant="navy"><Link to="/book">Book a Google Meet consultation</Link></Button>
         </div>
         <EnquiryForm defaultService={service ?? ""} />
       </section>

@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Keep aircraft photographs in the shared image library as CDN pointers; alias legacy content keys to verified aircraft photos so stored page settings cannot revive generic bundled imagery. User-supplied photos take priority; track attribution with any third-party photos used.
+- Calendar availability and invitations run in server functions; database reservations serialize overlapping bookings and stable event IDs prevent duplicate invitations after uncertain outcomes.
