@@ -20,3 +20,4 @@
 - [ ] Connect Slack and select the lead notification channel.
 - [ ] Send every new enquiry to Slack after saving it; verify delivery.
 - [ ] Define the ideal customer and add Lovable AI lead scores, short summaries and call-priority flags.
+- [ ] Let visitors select available Google Calendar slots and book invitations with Google Meet links.
