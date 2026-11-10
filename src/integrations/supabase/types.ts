@@ -104,6 +104,68 @@ export type Database = {
         }
         Relationships: []
       }
+      lead_ai_control: {
+        Row: {
+          id: string
+          paused: boolean
+          reason: string | null
+          updated_at: string
+        }
+        Insert: {
+          id: string
+          paused?: boolean
+          reason?: string | null
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          paused?: boolean
+          reason?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      lead_assessments: {
+        Row: {
+          created_at: string
+          enquiry_id: string
+          missing_details: Json
+          reason: string | null
+          score: number | null
+          status: string
+          summary: string | null
+          worth_call: boolean
+        }
+        Insert: {
+          created_at?: string
+          enquiry_id: string
+          missing_details?: Json
+          reason?: string | null
+          score?: number | null
+          status?: string
+          summary?: string | null
+          worth_call?: boolean
+        }
+        Update: {
+          created_at?: string
+          enquiry_id?: string
+          missing_details?: Json
+          reason?: string | null
+          score?: number | null
+          status?: string
+          summary?: string | null
+          worth_call?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lead_assessments_enquiry_id_fkey"
+            columns: ["enquiry_id"]
+            isOneToOne: true
+            referencedRelation: "enquiries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       reviews: {
         Row: {
           aircraft_type: string | null
