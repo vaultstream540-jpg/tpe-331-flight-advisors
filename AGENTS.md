@@ -31,3 +31,4 @@ use the editor.
 
 - Keep aircraft photographs in the shared image library as CDN pointers; alias legacy content keys to verified aircraft photos so stored page settings cannot revive generic bundled imagery. User-supplied photos take priority; track attribution with any third-party photos used.
 - Calendar availability and invitations run in server functions; database reservations serialize overlapping bookings and stable event IDs prevent duplicate invitations after uncertain outcomes.
+- Enquiries are saved before a single server-side AI assessment; AI extracts evidence, deterministic rules compute call flags, and a persistent pause guard prevents automated retries after credit or policy failures.
