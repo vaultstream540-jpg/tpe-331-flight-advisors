@@ -28,7 +28,7 @@ function Slots({ duration }: { duration: 30 | 60 }) {
   const book = useServerFn(bookConsultation);
   const [start, setStart] = useState("");
   const [busy, setBusy] = useState(false);
-  const [result, setResult] = useState<Awaited<ReturnType<typeof bookConsultation>> | null>(null);
+  const [result, setResult] = useState<{ ok: boolean; message: string; meetUrl: string | null } | null>(null);
   const [requestId, setRequestId] = useState("");
   const format = new Intl.DateTimeFormat("en-US", { timeZone: BOOKING_TIME_ZONE, weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
   if (result?.ok) return <div className="space-y-4 border-t py-8"><CheckCircle2 className="h-10 w-10 text-gold"/><h2 className="font-display text-3xl text-primary">Consultation booked</h2><p>{format.format(new Date(start))} · {duration} minutes</p><p>{result.message}</p>{result.meetUrl && <Button asChild variant="navy"><a href={result.meetUrl} target="_blank" rel="noreferrer">Open Google Meet</a></Button>}</div>;

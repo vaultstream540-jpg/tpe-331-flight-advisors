@@ -2,7 +2,8 @@ import { useRef, useState } from "react";
 import { z } from "zod";
 import { toast } from "sonner";
 import { CheckCircle2 } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { useServerFn } from "@tanstack/react-start";
+import { submitEnquiry } from "@/lib/enquiry.functions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -24,6 +25,7 @@ const schema = z.object({
 const selectCls = "flex h-10 w-full rounded-md border border-input bg-card px-3 text-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring";
 
 export function EnquiryForm({ source = "contact", defaultService = "", defaultMethod = "" }: { source?: string; defaultService?: string; defaultMethod?: string }) {
+  const sendEnquiry = useServerFn(submitEnquiry);
   const started = useRef(Date.now());
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
@@ -41,10 +43,12 @@ export function EnquiryForm({ source = "contact", defaultService = "", defaultMe
     }
     setErrors({}); setBusy(true);
     const v = parsed.data;
-    const { error } = await supabase.from("enquiries").insert({ ...v, company: v.company || null, source });
-    setBusy(false);
-    if (error) { toast.error(error.message.includes("Too many") ? error.message : "Sorry, your enquiry could not be sent. Please email or call us."); return; }
-    setDone(true);
+    try {
+      const result = await sendEnquiry({ data: { ...v, source, website: "" } });
+      if (!result.ok) { toast.error(result.error ?? "Your enquiry could not be sent."); return; }
+      setDone(true);
+    } catch { toast.error("We could not confirm your enquiry. Please email or call us before sending it again."); }
+    finally { setBusy(false); }
   }
 
   if (done) return (
