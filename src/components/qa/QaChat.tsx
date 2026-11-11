@@ -3,9 +3,20 @@ import { Link } from "@tanstack/react-router";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
 import { CalendarClock, Mail, RotateCcw } from "lucide-react";
-import { Conversation, ConversationContent, ConversationEmptyState, ConversationScrollButton } from "@/components/ai-elements/conversation";
+import {
+  Conversation,
+  ConversationContent,
+  ConversationEmptyState,
+  ConversationScrollButton,
+} from "@/components/ai-elements/conversation";
 import { Message, MessageContent, MessageResponse } from "@/components/ai-elements/message";
-import { PromptInput, PromptInputFooter, PromptInputSubmit, PromptInputTextarea, type PromptInputMessage } from "@/components/ai-elements/prompt-input";
+import {
+  PromptInput,
+  PromptInputFooter,
+  PromptInputSubmit,
+  PromptInputTextarea,
+  type PromptInputMessage,
+} from "@/components/ai-elements/prompt-input";
 import { Shimmer } from "@/components/ai-elements/shimmer";
 import { Suggestion, Suggestions } from "@/components/ai-elements/suggestion";
 import { Button } from "@/components/ui/button";
@@ -22,14 +33,30 @@ const STARTERS = [
 function EnquiryLinks() {
   return (
     <div className="flex flex-wrap gap-2 pt-1">
-      <Button asChild size="sm" variant="gold"><Link to="/contact"><Mail className="h-3.5 w-3.5" />Send an enquiry</Link></Button>
-      <Button asChild size="sm" variant="outline"><Link to="/book"><CalendarClock className="h-3.5 w-3.5" />Book a video consultation</Link></Button>
+      <Button asChild size="sm" variant="gold">
+        <Link to="/contact">
+          <Mail className="h-3.5 w-3.5" />
+          Send an enquiry
+        </Link>
+      </Button>
+      <Button asChild size="sm" variant="outline">
+        <Link to="/book">
+          <CalendarClock className="h-3.5 w-3.5" />
+          Book a video consultation
+        </Link>
+      </Button>
     </div>
   );
 }
 
-export function QaChat({ threadId, initialMessages, onMessages }: {
-  threadId: string; initialMessages: UIMessage[]; onMessages: (messages: UIMessage[]) => void;
+export function QaChat({
+  threadId,
+  initialMessages,
+  onMessages,
+}: {
+  threadId: string;
+  initialMessages: UIMessage[];
+  onMessages: (messages: UIMessage[]) => void;
 }) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const { messages, sendMessage, status, stop, error, regenerate } = useChat({
@@ -62,24 +89,48 @@ export function QaChat({ threadId, initialMessages, onMessages }: {
             <ConversationEmptyState className="py-10">
               <img src={emblem} alt="" width={72} height={72} className="h-18 w-18" />
               <div className="max-w-md space-y-2">
-                <h2 className="font-display text-3xl font-semibold text-navy">Ask about our TPE 331 services</h2>
-                <p className="text-sm text-muted-foreground">Answers come only from the information published on this website. For advice on your specific aircraft or engine, send an enquiry.</p>
+                <h2 className="font-display text-3xl font-semibold text-navy">
+                  Ask about our TPE 331 services
+                </h2>
+                <p className="text-sm text-muted-foreground">
+                  Answers come only from the information published on this website. For advice on
+                  your specific aircraft or engine, send an enquiry.
+                </p>
               </div>
               <div className="mt-2 flex max-w-xl flex-wrap justify-center gap-2">
-                {STARTERS.map((s) => <Suggestion key={s} suggestion={s} onClick={ask} className="h-auto whitespace-normal py-2 text-left" />)}
+                {STARTERS.map((s) => (
+                  <Suggestion
+                    key={s}
+                    suggestion={s}
+                    onClick={ask}
+                    className="h-auto whitespace-normal py-2 text-left"
+                  />
+                ))}
               </div>
             </ConversationEmptyState>
-          ) : messages.map((m) => (
-            <Message key={m.id} from={m.role}>
-              {m.role === "assistant" && <img src={emblem} alt="" width={28} height={28} className="h-7 w-7" />}
-              <MessageContent className="group-[.is-user]:bg-navy group-[.is-user]:text-navy-foreground text-[0.95rem] leading-relaxed">
-                {m.parts.map((p, i) => p.type === "text"
-                  ? (m.role === "assistant" ? <MessageResponse key={i}>{p.text}</MessageResponse> : <p key={i} className="whitespace-pre-wrap">{p.text}</p>)
-                  : null)}
-              </MessageContent>
-              {m.role === "assistant" && (m !== last || status === "ready") && <EnquiryLinks />}
-            </Message>
-          ))}
+          ) : (
+            messages.map((m) => (
+              <Message key={m.id} from={m.role}>
+                {m.role === "assistant" && (
+                  <img src={emblem} alt="" width={28} height={28} className="h-7 w-7" />
+                )}
+                <MessageContent className="group-[.is-user]:bg-navy group-[.is-user]:text-navy-foreground text-[0.95rem] leading-relaxed">
+                  {m.parts.map((p, i) =>
+                    p.type === "text" ? (
+                      m.role === "assistant" ? (
+                        <MessageResponse key={i}>{p.text}</MessageResponse>
+                      ) : (
+                        <p key={i} className="whitespace-pre-wrap">
+                          {p.text}
+                        </p>
+                      )
+                    ) : null,
+                  )}
+                </MessageContent>
+                {m.role === "assistant" && (m !== last || status === "ready") && <EnquiryLinks />}
+              </Message>
+            ))
+          )}
           {status === "submitted" && (
             <Message from="assistant">
               <img src={emblem} alt="" width={28} height={28} className="h-7 w-7" />
@@ -87,10 +138,20 @@ export function QaChat({ threadId, initialMessages, onMessages }: {
             </Message>
           )}
           {error && (
-            <div role="alert" className="rounded-md border border-destructive/30 bg-destructive/5 p-4 text-sm">
-              <p className="text-foreground">{error.message && !error.message.startsWith("{") ? error.message : "The helper can't answer right now. Please send an enquiry or call us directly."}</p>
+            <div
+              role="alert"
+              className="rounded-md border border-destructive/30 bg-destructive/5 p-4 text-sm"
+            >
+              <p className="text-foreground">
+                {error.message && !error.message.startsWith("{")
+                  ? error.message
+                  : "The helper can't answer right now. Please send an enquiry or call us directly."}
+              </p>
               <div className="mt-3 flex flex-wrap gap-2">
-                <Button size="sm" variant="outline" onClick={() => void regenerate()}><RotateCcw className="h-3.5 w-3.5" />Try again</Button>
+                <Button size="sm" variant="outline" onClick={() => void regenerate()}>
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  Try again
+                </Button>
                 <EnquiryLinks />
               </div>
             </div>
@@ -102,14 +163,28 @@ export function QaChat({ threadId, initialMessages, onMessages }: {
         <div className="mx-auto w-full max-w-3xl">
           {messages.length > 0 && !busy && (
             <Suggestions className="mb-2">
-              {STARTERS.slice(0, 3).map((s) => <Suggestion key={s} suggestion={s} onClick={ask} />)}
+              {STARTERS.slice(0, 3).map((s) => (
+                <Suggestion key={s} suggestion={s} onClick={ask} />
+              ))}
             </Suggestions>
           )}
           <PromptInput onSubmit={handleSubmit} className="rounded-lg bg-card shadow-elegant">
-            <PromptInputTextarea ref={textareaRef} autoFocus maxLength={MAX_QUESTION_CHARS} placeholder="Ask about TPE 331 services, inspections, on-site visits…" aria-label="Your question" />
+            <PromptInputTextarea
+              ref={textareaRef}
+              autoFocus
+              maxLength={MAX_QUESTION_CHARS}
+              placeholder="Ask about TPE 331 services, inspections, on-site visits…"
+              aria-label="Your question"
+            />
             <PromptInputFooter className="justify-between">
-              <span className="pl-2 text-xs text-muted-foreground">General information only — not maintenance instructions.</span>
-              <PromptInputSubmit status={status} onStop={stop} aria-label={busy ? "Stop answer" : "Send question"} />
+              <span className="pl-2 text-xs text-muted-foreground">
+                General information only — not maintenance instructions.
+              </span>
+              <PromptInputSubmit
+                status={status}
+                onStop={stop}
+                aria-label={busy ? "Stop answer" : "Send question"}
+              />
             </PromptInputFooter>
           </PromptInput>
         </div>

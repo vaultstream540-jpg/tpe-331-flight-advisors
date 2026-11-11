@@ -7,15 +7,28 @@ export function loadThreads(): QaThread[] {
   if (typeof window === "undefined") return [];
   try {
     const parsed = JSON.parse(window.localStorage.getItem(KEY) ?? "[]");
-    return Array.isArray(parsed) ? parsed.filter((t) => t && typeof t.id === "string" && Array.isArray(t.messages)) : [];
-  } catch { return []; }
+    return Array.isArray(parsed)
+      ? parsed.filter((t) => t && typeof t.id === "string" && Array.isArray(t.messages))
+      : [];
+  } catch {
+    return [];
+  }
 }
 
 export function saveThreads(threads: QaThread[]) {
-  try { window.localStorage.setItem(KEY, JSON.stringify(threads.slice(0, 30))); } catch { /* storage full or blocked */ }
+  try {
+    window.localStorage.setItem(KEY, JSON.stringify(threads.slice(0, 30)));
+  } catch {
+    /* storage full or blocked */
+  }
 }
 
-export const newThread = (): QaThread => ({ id: crypto.randomUUID().slice(0, 8), title: "New question", updatedAt: Date.now(), messages: [] });
+export const newThread = (): QaThread => ({
+  id: crypto.randomUUID().slice(0, 8),
+  title: "New question",
+  updatedAt: Date.now(),
+  messages: [],
+});
 
 /** Returns the most recent thread, creating and storing one only when none exist (idempotent). */
 export function ensureThread(): QaThread {
@@ -29,6 +42,10 @@ export function ensureThread(): QaThread {
 
 export function titleFrom(messages: UIMessage[]) {
   const first = messages.find((m) => m.role === "user");
-  const text = first?.parts.map((p) => (p.type === "text" ? p.text : "")).join(" ").trim() ?? "";
+  const text =
+    first?.parts
+      .map((p) => (p.type === "text" ? p.text : ""))
+      .join(" ")
+      .trim() ?? "";
   return text ? (text.length > 48 ? `${text.slice(0, 47)}…` : text) : "New question";
 }

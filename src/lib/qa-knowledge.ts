@@ -1,6 +1,10 @@
 import { COMPLIANCE_NOTE, DEFAULT_BUSINESS, type Business } from "./site";
 
-type Category = { title: string; description: string | null; services: { name: string; description: string | null }[] };
+type Category = {
+  title: string;
+  description: string | null;
+  services: { name: string; description: string | null }[];
+};
 
 /** Facts published on the website pages; the helper may only answer from these plus live site content. */
 export const VERIFIED_FACTS = [
@@ -14,17 +18,26 @@ export const VERIFIED_FACTS = [
   `Compliance: ${COMPLIANCE_NOTE}`,
 ];
 
-export function buildKnowledge(business: Partial<Business>, categories: Category[], about?: string) {
+export function buildKnowledge(
+  business: Partial<Business>,
+  categories: Category[],
+  about?: string,
+) {
   const b = { ...DEFAULT_BUSINESS, ...business };
-  const services = categories.map((c) =>
-    `- ${c.title}${c.description ? `: ${c.description}` : ""}\n${c.services.map((s) => `  - ${s.name}${s.description ? `: ${s.description}` : ""}`).join("\n")}`,
-  ).join("\n");
+  const services = categories
+    .map(
+      (c) =>
+        `- ${c.title}${c.description ? `: ${c.description}` : ""}\n${c.services.map((s) => `  - ${s.name}${s.description ? `: ${s.description}` : ""}`).join("\n")}`,
+    )
+    .join("\n");
   return [
     `Business: ${b.name} — "${b.tagline}". Location: ${b.location}. Email: ${b.email}. Phone: ${b.phone}.${b.whatsapp ? ` WhatsApp: ${b.whatsapp}.` : ""}`,
     about ? `About: ${about}` : "",
     `Services offered:\n${services}`,
     ...VERIFIED_FACTS,
-  ].filter(Boolean).join("\n\n");
+  ]
+    .filter(Boolean)
+    .join("\n\n");
 }
 
 export function qaInstructions(knowledge: string) {
