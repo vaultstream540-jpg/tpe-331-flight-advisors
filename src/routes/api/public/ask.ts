@@ -62,7 +62,6 @@ export const Route = createFileRoute("/api/public/ask")({
               instructions: qaInstructions(knowledge),
               input,
               reasoning: { effort: "low" },
-              store: false,
             }, { signal: request.signal });
             const id = "answer";
             let started = false;
@@ -70,8 +69,6 @@ export const Route = createFileRoute("/api/public/ask")({
               if (event.type === "response.output_text.delta" || event.type === "response.refusal.delta") {
                 if (!started) { writer.write({ type: "text-start", id }); started = true; }
                 writer.write({ type: "text-delta", id, delta: event.delta });
-              } else if (event.type === "response.failed" || event.type === "error") {
-                throw new Error("Answer generation failed");
               }
             }
             if (started) writer.write({ type: "text-end", id });
