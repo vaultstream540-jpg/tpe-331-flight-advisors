@@ -18,6 +18,8 @@ import { Route as OnSiteServicesRouteImport } from './routes/on-site-services'
 import { Route as RemoteConsultationRouteImport } from './routes/remote-consultation'
 import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as AskIndexRouteImport } from './routes/ask.index'
+import { Route as AskThreadIdRouteImport } from './routes/ask.$threadId'
 import { Route as ApiPublicAskRouteImport } from './routes/api/public/ask'
 
 const IndexRoute = IndexRouteImport.update({
@@ -65,6 +67,16 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AskIndexRoute = AskIndexRouteImport.update({
+  id: '/ask/',
+  path: '/ask/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AskThreadIdRoute = AskThreadIdRouteImport.update({
+  id: '/ask/$threadId',
+  path: '/ask/$threadId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicAskRoute = ApiPublicAskRouteImport.update({
   id: '/api/public/ask',
   path: '/api/public/ask',
@@ -81,6 +93,8 @@ export interface FileRoutesByFullPath {
   '/remote-consultation': typeof RemoteConsultationRoute
   '/reviews': typeof ReviewsRoute
   '/services': typeof ServicesRoute
+  '/ask/$threadId': typeof AskThreadIdRoute
+  '/ask/': typeof AskIndexRoute
   '/api/public/ask': typeof ApiPublicAskRoute
 }
 export interface FileRoutesByTo {
@@ -93,6 +107,8 @@ export interface FileRoutesByTo {
   '/remote-consultation': typeof RemoteConsultationRoute
   '/reviews': typeof ReviewsRoute
   '/services': typeof ServicesRoute
+  '/ask/$threadId': typeof AskThreadIdRoute
+  '/ask': typeof AskIndexRoute
   '/api/public/ask': typeof ApiPublicAskRoute
 }
 export interface FileRoutesById {
@@ -106,6 +122,8 @@ export interface FileRoutesById {
   '/remote-consultation': typeof RemoteConsultationRoute
   '/reviews': typeof ReviewsRoute
   '/services': typeof ServicesRoute
+  '/ask/$threadId': typeof AskThreadIdRoute
+  '/ask/': typeof AskIndexRoute
   '/api/public/ask': typeof ApiPublicAskRoute
 }
 export interface FileRouteTypes {
@@ -120,6 +138,8 @@ export interface FileRouteTypes {
     | '/remote-consultation'
     | '/reviews'
     | '/services'
+    | '/ask/$threadId'
+    | '/ask/'
     | '/api/public/ask'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -132,6 +152,8 @@ export interface FileRouteTypes {
     | '/remote-consultation'
     | '/reviews'
     | '/services'
+    | '/ask/$threadId'
+    | '/ask'
     | '/api/public/ask'
   id:
     | '__root__'
@@ -144,6 +166,8 @@ export interface FileRouteTypes {
     | '/remote-consultation'
     | '/reviews'
     | '/services'
+    | '/ask/$threadId'
+    | '/ask/'
     | '/api/public/ask'
   fileRoutesById: FileRoutesById
 }
@@ -157,6 +181,8 @@ export interface RootRouteChildren {
   RemoteConsultationRoute: typeof RemoteConsultationRoute
   ReviewsRoute: typeof ReviewsRoute
   ServicesRoute: typeof ServicesRoute
+  AskThreadIdRoute: typeof AskThreadIdRoute
+  AskIndexRoute: typeof AskIndexRoute
   ApiPublicAskRoute: typeof ApiPublicAskRoute
 }
 
@@ -225,6 +251,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ask/': {
+      id: '/ask/'
+      path: '/ask'
+      fullPath: '/ask/'
+      preLoaderRoute: typeof AskIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ask/$threadId': {
+      id: '/ask/$threadId'
+      path: '/ask/$threadId'
+      fullPath: '/ask/$threadId'
+      preLoaderRoute: typeof AskThreadIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/ask': {
       id: '/api/public/ask'
       path: '/api/public/ask'
@@ -245,6 +285,8 @@ const rootRouteChildren: RootRouteChildren = {
   RemoteConsultationRoute: RemoteConsultationRoute,
   ReviewsRoute: ReviewsRoute,
   ServicesRoute: ServicesRoute,
+  AskThreadIdRoute: AskThreadIdRoute,
+  AskIndexRoute: AskIndexRoute,
   ApiPublicAskRoute: ApiPublicAskRoute,
 }
 export const routeTree = rootRouteImport
