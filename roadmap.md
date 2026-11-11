@@ -15,8 +15,9 @@
 
 # Visitor Q&A and lead notifications
 
-- [ ] Add website-grounded AI Gateway Q&A with browser-saved threads and enquiry links.
-- [ ] Verify answers, thread switching, restoration and mobile layout.
+- [x] Add website-grounded AI Gateway Q&A with browser-saved threads and enquiry links.
+- [x] Verify answers, thread switching, restoration and mobile layout; four grounding tests pass.
+- [ ] Support chat answering from help docs and order data, handing uncertain conversations to a person — needs clarification: the site has no help docs or order records yet.
 - [ ] Connect Slack and select the lead notification channel — blocked: connection was skipped.
 - [ ] Send every new enquiry to Slack after saving it; verify delivery — blocked: Slack connection needed.
 - [x] Define the ideal customer and add Lovable AI lead scores, short summaries and call-priority flags; verified a stored assessment and seven qualification tests.

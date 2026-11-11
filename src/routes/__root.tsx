@@ -13,6 +13,7 @@ import { useRouterState } from "@tanstack/react-router";
 import { Toaster } from "@/components/ui/sonner";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { AskLauncher } from "@/components/qa/AskLauncher";
 import { siteQuery } from "@/lib/site";
 
 import appCss from "../styles.css?url";
@@ -113,7 +114,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" },
@@ -144,6 +145,7 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const isAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
+  const isAsk = pathname === "/ask" || pathname.startsWith("/ask/");
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -152,7 +154,8 @@ function RootComponent() {
         <div className="flex min-h-screen flex-col">
           <Header />
           <main className="flex-1"><Outlet /></main>
-          <Footer />
+          {isAsk ? null : <Footer />}
+          {isAsk ? null : <AskLauncher />}
         </div>
       )}
       <Toaster richColors position="top-center" />
