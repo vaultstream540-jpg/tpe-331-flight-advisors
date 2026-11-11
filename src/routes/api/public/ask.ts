@@ -31,13 +31,13 @@ async function loadKnowledge() {
     sb.from("services").select("category_id, name, description, sort_order").order("sort_order"),
   ]);
   if (settings.error || cats.error || svcs.error) throw new Error("Site content unavailable");
-  const map: Record<string, any> = {};
-  for (const r of settings.data) map[r.key] = r.value;
+  const map: { business?: Record<string, string>; about?: { body?: string } } = {};
+  for (const r of settings.data) (map as Record<string, unknown>)[r.key] = r.value;
   const categories = cats.data.map((c) => ({
     ...c,
     services: svcs.data.filter((s) => s.category_id === c.id),
   }));
-  return buildKnowledge(map["business"] ?? {}, categories, map["about"]?.body);
+  return buildKnowledge(map.business ?? {}, categories, map.about?.body);
 }
 
 function friendly(error: unknown) {
