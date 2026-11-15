@@ -18,6 +18,9 @@ import { Route as OnSiteServicesRouteImport } from './routes/on-site-services'
 import { Route as RemoteConsultationRouteImport } from './routes/remote-consultation'
 import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminLoginRouteImport } from './routes/admin.login'
+import { Route as AdminSetupRouteImport } from './routes/admin.setup'
 import { Route as AskIndexRouteImport } from './routes/ask.index'
 import { Route as AskThreadIdRouteImport } from './routes/ask.$threadId'
 import { Route as ApiPublicAskRouteImport } from './routes/api/public/ask'
@@ -67,6 +70,21 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin/login',
+  path: '/admin/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminSetupRoute = AdminSetupRouteImport.update({
+  id: '/admin/setup',
+  path: '/admin/setup',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AskIndexRoute = AskIndexRouteImport.update({
   id: '/ask/',
   path: '/ask/',
@@ -93,7 +111,10 @@ export interface FileRoutesByFullPath {
   '/remote-consultation': typeof RemoteConsultationRoute
   '/reviews': typeof ReviewsRoute
   '/services': typeof ServicesRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/setup': typeof AdminSetupRoute
   '/ask/$threadId': typeof AskThreadIdRoute
+  '/admin/': typeof AdminIndexRoute
   '/ask/': typeof AskIndexRoute
   '/api/public/ask': typeof ApiPublicAskRoute
 }
@@ -107,7 +128,10 @@ export interface FileRoutesByTo {
   '/remote-consultation': typeof RemoteConsultationRoute
   '/reviews': typeof ReviewsRoute
   '/services': typeof ServicesRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/setup': typeof AdminSetupRoute
   '/ask/$threadId': typeof AskThreadIdRoute
+  '/admin': typeof AdminIndexRoute
   '/ask': typeof AskIndexRoute
   '/api/public/ask': typeof ApiPublicAskRoute
 }
@@ -122,7 +146,10 @@ export interface FileRoutesById {
   '/remote-consultation': typeof RemoteConsultationRoute
   '/reviews': typeof ReviewsRoute
   '/services': typeof ServicesRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/setup': typeof AdminSetupRoute
   '/ask/$threadId': typeof AskThreadIdRoute
+  '/admin/': typeof AdminIndexRoute
   '/ask/': typeof AskIndexRoute
   '/api/public/ask': typeof ApiPublicAskRoute
 }
@@ -138,7 +165,10 @@ export interface FileRouteTypes {
     | '/remote-consultation'
     | '/reviews'
     | '/services'
+    | '/admin/login'
+    | '/admin/setup'
     | '/ask/$threadId'
+    | '/admin/'
     | '/ask/'
     | '/api/public/ask'
   fileRoutesByTo: FileRoutesByTo
@@ -152,7 +182,10 @@ export interface FileRouteTypes {
     | '/remote-consultation'
     | '/reviews'
     | '/services'
+    | '/admin/login'
+    | '/admin/setup'
     | '/ask/$threadId'
+    | '/admin'
     | '/ask'
     | '/api/public/ask'
   id:
@@ -166,7 +199,10 @@ export interface FileRouteTypes {
     | '/remote-consultation'
     | '/reviews'
     | '/services'
+    | '/admin/login'
+    | '/admin/setup'
     | '/ask/$threadId'
+    | '/admin/'
     | '/ask/'
     | '/api/public/ask'
   fileRoutesById: FileRoutesById
@@ -181,7 +217,10 @@ export interface RootRouteChildren {
   RemoteConsultationRoute: typeof RemoteConsultationRoute
   ReviewsRoute: typeof ReviewsRoute
   ServicesRoute: typeof ServicesRoute
+  AdminLoginRoute: typeof AdminLoginRoute
+  AdminSetupRoute: typeof AdminSetupRoute
   AskThreadIdRoute: typeof AskThreadIdRoute
+  AdminIndexRoute: typeof AdminIndexRoute
   AskIndexRoute: typeof AskIndexRoute
   ApiPublicAskRoute: typeof ApiPublicAskRoute
 }
@@ -251,6 +290,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/admin/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/setup': {
+      id: '/admin/setup'
+      path: '/admin/setup'
+      fullPath: '/admin/setup'
+      preLoaderRoute: typeof AdminSetupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ask/': {
       id: '/ask/'
       path: '/ask'
@@ -285,7 +345,10 @@ const rootRouteChildren: RootRouteChildren = {
   RemoteConsultationRoute: RemoteConsultationRoute,
   ReviewsRoute: ReviewsRoute,
   ServicesRoute: ServicesRoute,
+  AdminLoginRoute: AdminLoginRoute,
+  AdminSetupRoute: AdminSetupRoute,
   AskThreadIdRoute: AskThreadIdRoute,
+  AdminIndexRoute: AdminIndexRoute,
   AskIndexRoute: AskIndexRoute,
   ApiPublicAskRoute: ApiPublicAskRoute,
 }

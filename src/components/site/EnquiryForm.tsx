@@ -26,7 +26,12 @@ const selectCls = "flex h-10 w-full rounded-md border border-input bg-card px-3 
 
 export function EnquiryForm({ source = "contact", defaultService = "", defaultMethod = "" }: { source?: string; defaultService?: string; defaultMethod?: string }) {
   const sendEnquiry = useServerFn(submitEnquiry);
-  const started = useRef(Date.now());
+  // Timing is measured from the visitor's first keystroke, not from page load,
+  // so a slow-hydrating page cannot discard a genuine enquiry.
+  const started = useRef(0);
+  const stamp = () => {
+    if (!started.current) started.current = Date.now();
+  };
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
@@ -34,7 +39,11 @@ export function EnquiryForm({ source = "contact", defaultService = "", defaultMe
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fd = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
-    if (fd["website"] || Date.now() - started.current < 3000) { setDone(true); return; } // spam trap
+    if (fd["website"] || !started.current || Date.now() - started.current < 1200) {
+      // Honeypot filled, or no real interaction recorded: never claim it was received.
+      setErrors({ form: "Please check your details and send the enquiry again." });
+      return;
+    }
     const parsed = schema.safeParse(fd);
     if (!parsed.success) {
       const errs: Record<string, string> = {};
@@ -60,7 +69,7 @@ export function EnquiryForm({ source = "contact", defaultService = "", defaultMe
   );
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid gap-5 rounded-lg border bg-card p-6 shadow-elegant md:grid-cols-2 md:p-9">
+    <form onSubmit={onSubmit} noValidate onInput={stamp} onChange={stamp} className="grid gap-5 rounded-lg border bg-card p-6 shadow-elegant md:grid-cols-2 md:p-9">
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       <F error={errors["full_name"]} name="full_name" label="Full name *"><Input id="full_name" name="full_name" autoComplete="name" maxLength={100} /></F>
       <F error={errors["email"]} name="email" label="Email address *"><Input id="email" name="email" type="email" autoComplete="email" maxLength={255} /></F>
@@ -81,7 +90,8 @@ export function EnquiryForm({ source = "contact", defaultService = "", defaultMe
         </select>
       </F>
       <div className="md:col-span-2"><F error={errors["message"]} name="message" label="Message *"><Textarea id="message" name="message" rows={6} maxLength={3000} placeholder="Describe the engine or aircraft issue, symptoms, and what you need help with." /></F></div>
-      <div className="md:col-span-2"><Button type="submit" variant="navy" size="xl" disabled={busy} className="w-full md:w-auto">{busy ? "Sending…" : "Send Enquiry"}</Button></div>
+      <div className="md:col-span-2"><Button type="submit" variant="navy" size="xl" disabled={busy} className="w-full md:w-auto">{busy ? "Sending…" : "Send Enquiry"}</Button>
+        {errors["form"] && <p className="mt-3 text-sm text-destructive">{errors["form"]}</p>}</div>
     </form>
   );
 }

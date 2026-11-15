@@ -20,7 +20,11 @@ const schema = z.object({
 });
 
 export function ReviewForm() {
-  const started = useRef(Date.now());
+  // Timing is measured from the visitor's first interaction, not from page load.
+  const started = useRef(0);
+  const stamp = () => {
+    if (!started.current) started.current = Date.now();
+  };
   const [rating, setRating] = useState(0);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
@@ -29,7 +33,11 @@ export function ReviewForm() {
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fd = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
-    if (fd["website"] || Date.now() - started.current < 3000) { setDone(true); return; }
+    if (fd["website"] || !started.current || Date.now() - started.current < 1200) {
+      // Honeypot filled, or no real interaction recorded: never claim it was received.
+      setErrors({ form: "Please check your review and submit it again." });
+      return;
+    }
     const parsed = schema.safeParse({ ...fd, rating });
     if (!parsed.success) {
       const errs: Record<string, string> = {};
@@ -54,7 +62,7 @@ export function ReviewForm() {
 
   const err = (n: string) => errors[n] && <p className="text-xs text-destructive">{errors[n]}</p>;
   return (
-    <form id="share" onSubmit={onSubmit} noValidate className="grid gap-5 rounded-lg border bg-card p-6 shadow-elegant md:grid-cols-2 md:p-9">
+    <form id="share" onSubmit={onSubmit} noValidate onInput={stamp} onChange={stamp} className="grid gap-5 rounded-lg border bg-card p-6 shadow-elegant md:grid-cols-2 md:p-9">
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       <div className="space-y-1.5"><Label htmlFor="customer_name">Your name *</Label><Input id="customer_name" name="customer_name" maxLength={100} />{err("customer_name")}</div>
       <div className="space-y-1.5"><Label htmlFor="r_email">Email address * <span className="text-muted-foreground">(never published)</span></Label><Input id="r_email" name="email" type="email" maxLength={255} />{err("email")}</div>
@@ -74,6 +82,7 @@ export function ReviewForm() {
         </div>{err("rating")}</div>
       <div className="space-y-1.5 md:col-span-2"><Label htmlFor="body">Your feedback *</Label><Textarea id="body" name="body" rows={5} maxLength={2000} />{err("body")}</div>
       <div className="md:col-span-2"><Button type="submit" variant="navy" size="xl" disabled={busy}>{busy ? "Submitting…" : "Submit Review"}</Button>
+        {errors["form"] && <p className="mt-3 text-sm text-destructive">{errors["form"]}</p>}
         <p className="mt-3 text-xs text-muted-foreground">All reviews are checked and approved before they are published.</p></div>
     </form>
   );
