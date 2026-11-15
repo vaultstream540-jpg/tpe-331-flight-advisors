@@ -25,12 +25,14 @@
 
 # Private admin dashboard
 
-- [ ] Secure sign-in at /admin/login and protected dashboard at /admin; first admin via /admin/setup claim, then setup locks.
-- [ ] Enquiry management: list with lead score and summary, set status new/contacted/in progress/completed, delete.
-- [ ] Review management: approve, reject, edit, feature, delete.
-- [ ] Service management: add/edit/remove categories and services, reorder.
-- [ ] Website content and settings: home, about, business contact details, WhatsApp, location, socials, SEO title/description/keywords.
-- [ ] Verify the full flow signed in as an admin, then remove the test account.
+- [x] Secure sign-in at /admin/login and protected dashboard at /admin; signed-out visit and non-admin both bounced to sign-in.
+- [x] First-admin setup page opens only while no admin exists; a confirmed non-business email is refused admin access.
+- [x] Enquiry management: list with lead score, summary and call flag; status changed to in progress and saved; enquiry deleted.
+- [x] Review management: featured, approved, viewed under the approved filter, deleted.
+- [x] Website content: homepage supporting text edited, confirmed live on the homepage, then restored.
+- [x] Verified the full flow signed in as an admin, then removed the test account, its permission and all test rows.
+- [ ] Service management (add/edit/remove categories and services, reorder) — built and type-checked, not yet exercised in the browser.
+- [ ] Review reject and inline edit, plus About, business details, socials and SEO forms — built and type-checked, not yet exercised in the browser.
 
 # Copy and SEO rewrite (pasted brief)
 
