@@ -1,3 +1,7 @@
+# Natural punctuation cleanup
+
+- [x] Replace long dashes in website copy, metadata, booking invitations and helper wording; cleaned saved service description and checked all 13 public pages at desktop and mobile widths. Eight related tests passed.
+
 # Legal notices and footer
 
 - [x] Add tailored Terms of Service, Privacy Policy and Aviation Advisory Disclaimer based on actual site features and verified business facts.

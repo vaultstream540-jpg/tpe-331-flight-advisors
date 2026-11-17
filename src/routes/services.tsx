@@ -8,7 +8,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
 
 export const Route = createFileRoute("/services")({
-  head: () => pageHead("TPE 331 Services — Troubleshooting, Adjustments, Rigging & Inspections | TPE 331 CONSULTING", "TPE 331 engine troubleshooting, propeller and fuel control adjustments, engine and aircraft rigging, performance monitoring, inspections and pre-purchase technical consultation."),
+  head: () => pageHead("TPE 331 Services: Troubleshooting, Adjustments, Rigging & Inspections | TPE 331 CONSULTING", "TPE 331 engine troubleshooting, propeller and fuel control adjustments, engine and aircraft rigging, performance monitoring, inspections and pre-purchase technical consultation."),
   component: Services,
 });
 
@@ -16,7 +16,7 @@ function Services() {
   const { categories } = useSite();
   return (
     <>
-      <PageHero eyebrow="Our services" title="Technical services for TPE 331 engines and aircraft" intro="From in-flight troubleshooting to pre-purchase evaluation — specialist support delivered on-site or remotely." image={IMAGE_LIBRARY.engine.src} alt={IMAGE_LIBRARY.engine.alt} />
+      <PageHero eyebrow="Our services" title="Technical services for TPE 331 engines and aircraft" intro="From in-flight troubleshooting to pre-purchase evaluation, we provide specialist support on-site or remotely." image={IMAGE_LIBRARY.engine.src} alt={IMAGE_LIBRARY.engine.alt} />
       <div className="mx-auto max-w-7xl space-y-20 px-5 py-24">
         {categories.map((c, i) => {
           const img = resolveImage(c.image_key, "engine");

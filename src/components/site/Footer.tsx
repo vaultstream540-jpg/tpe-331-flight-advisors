@@ -13,7 +13,7 @@ export function Footer() {
         <div>
           <p className="font-display text-2xl font-semibold text-navy-foreground">{business.name}</p>
           <p className="mt-2 text-gold">{business.tagline}</p>
-          <p className="mt-5 text-sm leading-relaxed">Specialist technical consultation for TPE 331 turboprop engines and the aircraft they power — serving owners and operators in the United States and internationally.</p>
+          <p className="mt-5 text-sm leading-relaxed">Specialist technical consultation for TPE 331 turboprop engines and the aircraft they power, serving owners and operators in the United States and internationally.</p>
         </div>
         <nav aria-label="Footer website">
           <p className="eyebrow mb-4">Website</p>

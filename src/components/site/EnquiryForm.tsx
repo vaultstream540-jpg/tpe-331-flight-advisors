@@ -63,7 +63,7 @@ export function EnquiryForm({ source = "contact", defaultService = "", defaultMe
   if (done) return (
     <div className="rounded-lg border bg-card p-10 text-center shadow-elegant">
       <CheckCircle2 className="mx-auto h-12 w-12 text-gold" />
-      <h3 className="mt-4 text-3xl font-semibold text-primary">Thank you — enquiry received</h3>
+      <h3 className="mt-4 text-3xl font-semibold text-primary">Thank you. Your enquiry has been received.</h3>
       <p className="mt-3 text-muted-foreground">We will review your request and respond as soon as possible.</p>
     </div>
   );

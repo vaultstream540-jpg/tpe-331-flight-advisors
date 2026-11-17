@@ -9,7 +9,7 @@ import { EnquiryForm } from "@/components/site/EnquiryForm";
 
 export const Route = createFileRoute("/contact")({
   validateSearch: (s: Record<string, unknown>): { service?: string } => (typeof s["service"] === "string" ? { service: s["service"] } : {}),
-  head: () => pageHead("Contact Us | TPE 331 CONSULTING — Sebastian, Florida", "Contact TPE 331 CONSULTING for TPE 331 engine consultation, troubleshooting and inspections. Email scottloudon@yahoo.com or call 772-571-7616."),
+  head: () => pageHead("Contact Us | TPE 331 CONSULTING | Sebastian, Florida", "Contact TPE 331 CONSULTING for TPE 331 engine consultation, troubleshooting and inspections. Email scottloudon@yahoo.com or call 772-571-7616."),
   component: Contact,
 });
 

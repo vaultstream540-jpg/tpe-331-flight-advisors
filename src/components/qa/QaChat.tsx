@@ -178,7 +178,7 @@ export function QaChat({
             />
             <PromptInputFooter className="justify-between">
               <span className="pl-2 text-xs text-muted-foreground">
-                General information only — not maintenance instructions.
+                General information only, not maintenance instructions.
               </span>
               <PromptInputSubmit
                 status={status}

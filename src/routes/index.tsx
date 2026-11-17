@@ -12,7 +12,7 @@ import { CtaBand } from "@/components/site/CtaBand";
 export const Route = createFileRoute("/")({
   head: () => pageHead(
     "TPE 331 Engine Consulting & Troubleshooting | TPE 331 CONSULTING",
-    "Specialist TPE 331 engine consulting, troubleshooting, inspections and pre-purchase technical consultation. 40+ years aviation experience. Sebastian, Florida — serving the US and Europe.",
+    "Specialist TPE 331 engine consulting, troubleshooting, inspections and pre-purchase technical consultation. 40+ years aviation experience. Based in Sebastian, Florida, serving the US and Europe.",
   ),
   loader: ({ context }) => context.queryClient.ensureQueryData(reviewsQuery(true)),
   component: Home,
@@ -86,7 +86,7 @@ function Home() {
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 lg:grid-cols-2">
           <img src={IMAGE_LIBRARY.inspection.src} alt={IMAGE_LIBRARY.inspection.alt} loading="lazy" width={1600} height={1072} className="rounded-lg shadow-elegant" />
           <div>
-            <SectionHeading eyebrow="Wherever your aircraft is" title="On-site visits and remote consultation" intro="We travel to customer facilities and designated aircraft locations, and provide remote technical consultation for owners and operators worldwide — including Europe." />
+            <SectionHeading eyebrow="Wherever your aircraft is" title="On-site visits and remote consultation" intro="We travel to customer facilities and designated aircraft locations, and provide remote technical consultation for owners and operators worldwide, including Europe." />
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild variant="navy" size="xl"><Link to="/on-site-services">On-Site Services</Link></Button>
               <Button asChild variant="outline" size="xl"><Link to="/remote-consultation">Remote Consultation</Link></Button>

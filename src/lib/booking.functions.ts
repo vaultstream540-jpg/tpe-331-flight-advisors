@@ -71,7 +71,7 @@ export const bookConsultation = createServerFn({ method: "POST" })
       const eventId = data.requestId.replaceAll("-", "");
       sent = true;
       const event = z.object({ id: z.string(), hangoutLink: z.string().url().optional(), conferenceData: z.object({ entryPoints: z.array(z.object({ entryPointType: z.string(), uri: z.string() })).optional() }).optional() }).parse(await calendarRequest("calendars/primary/events?conferenceDataVersion=1&sendUpdates=all", {
-        id: eventId, summary: `TPE 331 consultation — ${data.name}`,
+        id: eventId, summary: `TPE 331 consultation with ${data.name}`,
         description: data.message, start: { dateTime: data.start }, end: { dateTime: end },
         attendees: [{ email: data.email, displayName: data.name }],
         conferenceData: { createRequest: { requestId: data.requestId, conferenceSolutionKey: { type: "hangoutsMeet" } } },

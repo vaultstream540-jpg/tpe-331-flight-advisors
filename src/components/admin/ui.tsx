@@ -99,7 +99,7 @@ export function Pill({ tone = "neutral", children }: { tone?: keyof typeof TONES
 }
 
 export function formatDate(value: string | null | undefined) {
-  if (!value) return "—";
+  if (!value) return "Not provided";
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) return value;
   return d.toLocaleString("en-US", {
@@ -121,7 +121,7 @@ export function formatSlot(startsAt: string, endsAt: string) {
   };
   const a = new Date(startsAt).toLocaleString("en-US", opts);
   const b = new Date(endsAt).toLocaleString("en-US", { hour: "numeric", minute: "2-digit" });
-  return `${a} – ${b}`;
+  return `${a} to ${b}`;
 }
 
 /** Destructive action behind a confirmation dialog. */
