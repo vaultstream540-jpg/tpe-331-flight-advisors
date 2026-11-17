@@ -1,5 +1,8 @@
 # Refined Aviation Heritage
 
+- [x] Add Arrow/Home/End navigation to advisory controls, explicit previous/next service labels, polite active-card announcements and high-contrast keyboard focus outlines.
+- [x] Accessibility Review of advisory controls found no critical issues; resolved missing Home/End and control-level arrow support, absent live status and weak focus visibility. Verified focus movement and live status on 320px and 430px phones, retained the 1280px grid and followed a keyboard-selected card to Services. All 18 tests passed and preview build is clean.
+
 - [x] Add mobile scroll-snap advisory browsing, Roman numeral indicators, active gold state, previous/next arrows and reduced-motion-aware scrolling while preserving the desktop grid.
 - [x] Verified all five indicator taps, previous/next boundaries, real touch swipes, keyboard browsing and reduced motion at 320px and 430px; retained desktop grids at 768px and 1280px and checked every card through service preselection on Contact. All 18 tests passed and preview build is clean.
 
