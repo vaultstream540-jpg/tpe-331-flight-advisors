@@ -10,6 +10,10 @@ export function AdvisoryCarousel({ children, labels }: { children: ReactNode; la
   const cards = Children.toArray(children);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setAnnounced(active);
+      return;
+    }
     const timer = window.setTimeout(() => setAnnounced(active), 250);
     return () => window.clearTimeout(timer);
   }, [active]);
@@ -51,7 +55,12 @@ export function AdvisoryCarousel({ children, labels }: { children: ReactNode; la
     const card = track?.children[index];
     if (!track || !card) return;
     const left = track.scrollLeft + card.getBoundingClientRect().left - track.getBoundingClientRect().left;
-    track.scrollTo({ left, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    track.scrollTo({ left, behavior: reducedMotion ? "auto" : "smooth" });
+    if (reducedMotion) {
+      setActive(index);
+      setAnnounced(index);
+    }
   };
 
   const navigateByKey = (event: KeyboardEvent<HTMLElement>, focusIndicator: boolean) => {
@@ -74,7 +83,7 @@ export function AdvisoryCarousel({ children, labels }: { children: ReactNode; la
   if (!cards.length) return null;
 
   return (
-    <div className="mt-8 md:mt-12" role="region" aria-label="Advisory disciplines">
+    <div className="advisory-carousel mt-8 md:mt-12" role="region" aria-label="Advisory disciplines">
       <div
         ref={trackRef}
         id="advisory-cards"

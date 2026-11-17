@@ -72,7 +72,7 @@ function Home() {
             const img = resolveImage(c.image_key, "engine");
             return (
               <Link key={c.id} to="/services" hash={c.id} className="group heritage-frame heritage-mobile-frame block min-w-0 overflow-hidden rounded-sm border bg-card transition-colors hover:border-deep-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                <div className="aspect-[16/10] overflow-hidden"><img src={img.src} alt={img.alt} loading="lazy" width={1600} height={1072} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" /></div>
+                <div className="aspect-[16/10] overflow-hidden"><img src={img.src} alt={img.alt} loading="lazy" width={1600} height={1072} className="h-full w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-105 motion-reduce:transition-none" /></div>
                 <div className="px-5 py-6 md:px-7 md:pb-8"><span aria-hidden="true" className="mb-3 block font-display text-2xl leading-none text-deep-gold">{["I", "II", "III", "IV", "V", "VI"][i]}.</span><h3 className="text-2xl font-semibold leading-snug text-primary">{c.title}</h3><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{c.description}</p></div>
               </Link>
             );

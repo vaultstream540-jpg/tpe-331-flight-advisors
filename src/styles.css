@@ -141,4 +141,15 @@ main .text-navy-foreground a.text-gold { color: var(--gold); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .animate-rise { animation: none; }
+  .advisory-track { scroll-behavior: auto; }
+  .advisory-carousel *, .advisory-carousel *::before, .advisory-carousel *::after {
+    animation: none;
+    transition: none;
+  }
+  .advisory-carousel .heritage-mobile-frame,
+  .advisory-carousel .heritage-mobile-frame img {
+    transform: none !important;
+    scale: none !important;
+    translate: none !important;
+  }
 }

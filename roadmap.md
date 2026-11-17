@@ -1,5 +1,8 @@
 # Refined Aviation Heritage
 
+- [x] Use auto scrolling and immediate active indicators/announcements for reduced motion; disable advisory hover transforms, zooms, animations and transitions without removing focus outlines.
+- [x] Verified at 320px, 430px and 1280px: reduced-motion indicators use immediate auto scrolling and update active state/status without delay, all five cards have no hover movement or zoom, standard motion still uses smooth scrolling, focus outlines remain visible, and every card reaches its preselected Contact service.
+
 - [x] Add Arrow/Home/End navigation to advisory controls, explicit previous/next service labels, polite active-card announcements and high-contrast keyboard focus outlines.
 - [x] Accessibility Review of advisory controls found no critical issues; resolved missing Home/End and control-level arrow support, absent live status and weak focus visibility. Verified focus movement and live status on 320px and 430px phones, retained the 1280px grid and followed a keyboard-selected card to Services. All 18 tests passed and preview build is clean.
 
