@@ -37,6 +37,10 @@ export const Route = createFileRoute("/admin/")({
     meta: [
       { title: "Admin dashboard | TPE 331 CONSULTING" },
       { name: "description", content: "Private administration area for TPE 331 CONSULTING." },
+      { property: "og:title", content: "Admin dashboard | TPE 331 CONSULTING" },
+      { property: "og:description", content: "Private administration area for TPE 331 CONSULTING." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),

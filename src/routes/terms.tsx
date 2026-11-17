@@ -3,13 +3,13 @@ import { LegalPage } from "@/components/site/LegalPage";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/terms")({
-  head: () => pageHead("Terms of Service | TPE 331 CONSULTING", "Website and consultation terms for TPE 331 CONSULTING, including service scope, appointment requests and agreed on-site travel expenses."),
+  head: () => pageHead("Terms of Service | TPE 331 CONSULTING", "Read the website and consultation terms, including service scope, appointment requests and agreed on-site travel expenses.", { path: "/terms" }),
   component: TermsPage,
 });
 
 function TermsPage() {
   return (
-    <LegalPage title="Terms of Service" intro="These terms explain the use of our website and how consultation requests are handled. Any separately agreed service scope and commercial terms should be read alongside them.">
+    <LegalPage title="Terms of Service" intro="These terms cover website use and consultation requests. Read them alongside any service scope and commercial terms agreed directly with us.">
       <section><h2>Website information and service enquiries</h2><p>TPE 331 CONSULTING provides specialist technical consultation for TPE 331 turboprop engines and the aircraft they power. Website descriptions are general information, not an aircraft-specific assessment or authorization to carry out maintenance.</p><p>Submitting an enquiry does not confirm a service engagement, a price or a commitment to attend an aircraft. The work requested, suitability, timing and applicable charges need to be discussed directly before work begins.</p></section>
       <section><h2>Appointments and remote consultation</h2><p>The booking page offers available 30- or 60-minute appointments in Eastern time. A confirmed booking reserves a consultation time; it does not establish the scope or price of additional technical work. Check the confirmation and calendar invitation for the appointment details and Google Meet link.</p><p>Contact us if you need to change or cancel an appointment, or if confirmation is uncertain. Remote consultation depends on the records, observations and information available and may require an on-site examination before a conclusion can be reached.</p></section>
       <section><h2>Service scope and travel expenses</h2><p>Scope, fees and any applicable payment or cancellation arrangements must be agreed directly for the engagement. No fee is established by this website.</p><p>For on-site services, travel, accommodation and other applicable expenses are the customer's responsibility. All applicable expenses must be discussed and agreed before travel arrangements are made.</p></section>

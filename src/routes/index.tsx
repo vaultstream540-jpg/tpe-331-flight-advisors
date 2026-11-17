@@ -10,10 +10,7 @@ import { ReviewCard } from "@/components/site/ReviewCard";
 import { CtaBand } from "@/components/site/CtaBand";
 
 export const Route = createFileRoute("/")({
-  head: () => pageHead(
-    "TPE 331 Engine Consulting & Troubleshooting | TPE 331 CONSULTING",
-    "Specialist TPE 331 engine consulting, troubleshooting, inspections and pre-purchase technical consultation. 40+ years aviation experience. Based in Sebastian, Florida, serving the US and Europe.",
-  ),
+  head: () => pageHead("TPE 331 Engine Consulting | TPE 331 CONSULTING", "TPE 331 troubleshooting, adjustments, rigging, inspections and pre-purchase consultation. Based in Sebastian, Florida, serving US and international customers.", { path: "/", image: IMAGE_LIBRARY.merlin.src, schemas: [{ "@context": "https://schema.org", "@type": "WebSite", name: "TPE 331 CONSULTING", description: "Technical consultation for TPE 331 engines and the aircraft they power.", inLanguage: "en-US" }] }),
   loader: ({ context }) => context.queryClient.ensureQueryData(reviewsQuery(true)),
   component: Home,
 });
@@ -43,8 +40,8 @@ function Home() {
           <p className="mt-5 max-w-2xl animate-rise text-silver">{home.supporting}</p>
           <div className="mt-9 flex animate-rise flex-wrap gap-3">
             <Button asChild variant="gold" size="xl"><Link to="/contact">Request a Consultation</Link></Button>
-            <Button asChild variant="outlineLight" size="xl"><Link to="/services">Explore Our Services</Link></Button>
-            <Button asChild variant="outlineLight" size="xl"><Link to="/about">About Our Expertise</Link></Button>
+            <Button asChild variant="outlineLight" size="xl"><Link to="/services">View our services</Link></Button>
+            <Button asChild variant="outlineLight" size="xl"><Link to="/about">About our experience</Link></Button>
             <Button asChild variant="outlineLight" size="xl"><Link to="/contact">Contact Us</Link></Button>
           </div>
         </div>
@@ -86,7 +83,7 @@ function Home() {
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 lg:grid-cols-2">
           <img src={IMAGE_LIBRARY.inspection.src} alt={IMAGE_LIBRARY.inspection.alt} loading="lazy" width={1600} height={1072} className="rounded-lg shadow-elegant" />
           <div>
-            <SectionHeading eyebrow="Wherever your aircraft is" title="On-site visits and remote consultation" intro="We travel to customer facilities and designated aircraft locations, and provide remote technical consultation for owners and operators worldwide, including Europe." />
+            <SectionHeading eyebrow="Wherever your aircraft is" title="On-site visits and remote consultation" intro="On-site support is available at your facility or aircraft location. Remote consultations are available to US and international customers, including those in Europe." />
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild variant="navy" size="xl"><Link to="/on-site-services">On-Site Services</Link></Button>
               <Button asChild variant="outline" size="xl"><Link to="/remote-consultation">Remote Consultation</Link></Button>
@@ -101,7 +98,7 @@ function Home() {
           {featured.length > 0 ? (
             <div className="mt-12 grid gap-6 md:grid-cols-3">{featured.slice(0, 3).map((r) => <ReviewCard key={r.id} r={r} />)}</div>
           ) : (
-            <p className="mx-auto mt-8 max-w-xl text-center text-muted-foreground">Genuine reviews from our customers will appear here once published.</p>
+            <p className="mx-auto mt-8 max-w-xl text-center text-muted-foreground">No customer reviews have been published yet.</p>
           )}
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <Button asChild variant="gold" size="xl"><Link to="/reviews" hash="share">Share Your Experience</Link></Button>

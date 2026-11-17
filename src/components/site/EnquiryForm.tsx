@@ -12,7 +12,7 @@ import { SERVICE_OPTIONS } from "@/lib/site";
 
 const schema = z.object({
   full_name: z.string().trim().min(1, "Please enter your name").max(100),
-  email: z.string().trim().email("Please enter a valid email").max(255),
+  email: z.string().trim().email("Please enter a valid email address").max(255),
   phone: z.string().trim().max(40).regex(/^[0-9+()\-.\s]*$/, "Use digits and + ( ) - only"),
   company: z.string().trim().max(120),
   aircraft_type: z.string().trim().max(120),
@@ -64,7 +64,7 @@ export function EnquiryForm({ source = "contact", defaultService = "", defaultMe
     <div className="rounded-lg border bg-card p-10 text-center shadow-elegant">
       <CheckCircle2 className="mx-auto h-12 w-12 text-gold" />
       <h3 className="mt-4 text-3xl font-semibold text-primary">Thank you. Your enquiry has been received.</h3>
-      <p className="mt-3 text-muted-foreground">We will review your request and respond as soon as possible.</p>
+      <p className="mt-3 text-muted-foreground">Your details are saved for review. If you need to add anything, email or call us.</p>
     </div>
   );
 
@@ -79,7 +79,7 @@ export function EnquiryForm({ source = "contact", defaultService = "", defaultMe
       <F error={errors["aircraft_location"]} name="aircraft_location" label="Aircraft location"><Input id="aircraft_location" name="aircraft_location" placeholder="City, State / Country" maxLength={160} /></F>
       <F error={errors["service_required"]} name="service_required" label="Service required *">
         <select id="service_required" name="service_required" defaultValue={defaultService} className={selectCls}>
-          <option value="">Select a service…</option>
+          <option value="">Choose a service</option>
           {SERVICE_OPTIONS.map((s) => <option key={s}>{s}</option>)}
         </select>
       </F>
@@ -89,8 +89,8 @@ export function EnquiryForm({ source = "contact", defaultService = "", defaultMe
           {["Phone call", "Email", "Video call", "On-site visit", "WhatsApp"].map((s) => <option key={s}>{s}</option>)}
         </select>
       </F>
-      <div className="md:col-span-2"><F error={errors["message"]} name="message" label="Message *"><Textarea id="message" name="message" rows={6} maxLength={3000} placeholder="Describe the engine or aircraft issue, symptoms, and what you need help with." /></F></div>
-      <div className="md:col-span-2"><Button type="submit" variant="navy" size="xl" disabled={busy} className="w-full md:w-auto">{busy ? "Sending…" : "Send Enquiry"}</Button>
+      <div className="md:col-span-2"><F error={errors["message"]} name="message" label="Message *"><Textarea id="message" name="message" rows={6} maxLength={3000} placeholder="Describe the issue and the support you need. If available, include engine model, serial number, time since overhaul and your timing." /></F></div>
+      <div className="md:col-span-2"><Button type="submit" variant="navy" size="xl" disabled={busy} className="w-full md:w-auto">{busy ? "Sending…" : "Send enquiry"}</Button>
         {errors["form"] && <p className="mt-3 text-sm text-destructive">{errors["form"]}</p>}</div>
     </form>
   );

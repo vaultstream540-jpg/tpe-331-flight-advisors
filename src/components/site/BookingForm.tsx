@@ -15,7 +15,7 @@ export function BookingForm() {
   const [duration, setDuration] = useState<30 | 60>(30);
   return <div className="mx-auto max-w-3xl px-5 py-14">
     <h1 className="font-display text-4xl font-semibold text-primary">Book a consultation</h1>
-    <p className="mt-3 text-muted-foreground">Daily, 7 AM to 8 PM Eastern · Google Meet</p>
+    <p className="mt-3 text-muted-foreground">Google Meet appointments: 30 or 60 minutes, daily from 7 AM to 8 PM Eastern.</p>
     <div className="my-6 flex gap-2" role="group" aria-label="Appointment length">
       {([30, 60] as const).map(n => <Button key={n} variant={duration === n ? "navy" : "outline"} aria-pressed={duration === n} onClick={() => setDuration(n)}>{n} minutes</Button>)}
     </div>
@@ -49,7 +49,7 @@ function Slots({ duration }: { duration: 30 | 60 }) {
     <Button type="button" variant="outline" disabled={busy} onClick={() => { void refetch(); }}>Refresh available times</Button>
     <Label htmlFor="booking-name">Full name</Label><Input id="booking-name" name="name" required maxLength={100} autoComplete="name" />
     <Label htmlFor="booking-email">Email for your invitation</Label><Input id="booking-email" name="email" type="email" required maxLength={255} autoComplete="email" />
-    <Label htmlFor="booking-message">Aircraft and consultation details</Label><Textarea id="booking-message" name="message" maxLength={3000} rows={4} />
+    <Label htmlFor="booking-message">Aircraft and consultation details</Label><Textarea id="booking-message" name="message" maxLength={3000} rows={4} placeholder="Describe your aircraft, engine and the question you want to discuss." />
     <input name="website" className="hidden" aria-hidden="true" tabIndex={-1} autoComplete="off" />
     {result && <p role="alert" className="text-destructive">{result.message}</p>}
     <Button variant="navy" size="xl" disabled={!start || busy}><Calendar className="mr-2 h-4 w-4"/>{busy ? "Booking…" : "Book consultation"}</Button>

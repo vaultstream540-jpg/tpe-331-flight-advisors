@@ -13,6 +13,10 @@ export const Route = createFileRoute("/admin/setup")({
     meta: [
       { title: "Admin setup | TPE 331 CONSULTING" },
       { name: "description", content: "Create the first administrator account." },
+      { property: "og:title", content: "Admin setup | TPE 331 CONSULTING" },
+      { property: "og:description", content: "Create the first administrator account." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),

@@ -4,13 +4,13 @@ import { COMPLIANCE_NOTE } from "@/lib/site";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/aviation-disclaimer")({
-  head: () => pageHead("Aviation Advisory Disclaimer | TPE 331 CONSULTING", "Important limits of TPE 331 website information, remote advice and pre-purchase consultation, including FAA authority and aircraft safety responsibilities."),
+  head: () => pageHead("Aviation Advisory Disclaimer | TPE 331 CONSULTING", "Read the limits of website information, remote aviation advice and pre-purchase consultation, including professional authority and safety responsibilities.", { path: "/aviation-disclaimer" }),
   component: AviationDisclaimerPage,
 });
 
 function AviationDisclaimerPage() {
   return (
-    <LegalPage title="Aviation Advisory Disclaimer" intro="Technical information needs to be considered in the context of the specific aircraft, engine, records and applicable requirements. General website content is not an approval to operate or maintain an aircraft.">
+    <LegalPage title="Aviation Advisory Disclaimer" intro="Advice depends on the aircraft, engine, records and applicable requirements. Website information does not authorize you to operate or maintain an aircraft.">
       <section><h2>General information, not maintenance instructions</h2><p>Website service descriptions and Q&amp;A responses explain the consulting services available. They do not replace current manufacturer maintenance manuals, approved data, airworthiness directives, operating limitations or instructions from appropriately authorized personnel.</p><p>Do not use general website information or AI responses to select engine settings, perform adjustments or rigging, diagnose a safety-critical fault, or decide whether an aircraft is safe to fly.</p></section>
       <section><h2>Professional credentials and authorization</h2><p>{COMPLIANCE_NOTE}</p><p>A consultation, website answer or booking confirmation is not a maintenance release, logbook approval, return-to-service authorization or airworthiness determination. Any such action requires the appropriate authority, work, inspection and documentation.</p></section>
       <section><h2>Remote advice has practical limits</h2><p>Remote technical consultation relies on the accuracy and completeness of the records, photographs, measurements and observations supplied. Some conditions cannot be evaluated remotely. Direct examination, additional testing or referral to an appropriately authorized maintenance provider may be needed.</p><p>Do not operate an aircraft with an unresolved safety concern on the strength of a remote discussion. Use the applicable operating procedures and consult qualified, authorized personnel.</p></section>

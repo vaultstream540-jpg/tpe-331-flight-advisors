@@ -46,9 +46,9 @@
 
 # Copy and SEO rewrite (pasted brief)
 
-- [ ] Inspect every route and report findings, marking each item verified from the site or inferred.
-- [ ] Write a voice guide (5 to 8 rules) from the best existing copy and follow it on every page.
-- [ ] Rewrite all visible copy page by page: draft, audit for AI tells, revise to final; no invented facts.
-- [ ] SEO strategy: one primary keyword and intent per page, unique titles, meta descriptions, one H1, heading structure, alt text, internal links.
-- [ ] Technical SEO and structured data pass: canonicals, indexability, JSON-LD matching visible content, no broken links.
-- [ ] Final QA and report: completed and verified, completed but unverified, recommendations, information needed from the owner.
+- [x] Inspect every route and report findings, marking each item verified from the site or inferred; initial report delivered before edits.
+- [x] Write an eight-rule voice guide from the existing copy; recorded in docs/copy-and-search-review.md.
+- [x] Review and revise public copy page by page; preserved verified service names, customer testimony and substantive legal notices. Draft/audit notes recorded in the review report.
+- [x] Map suggested keywords and intent per page; verified unique titles/descriptions, one H1, existing accurate aircraft alt text and internal destinations at phone and desktop widths.
+- [x] Add self-referencing canonicals, preserve private noindex, add WebSite and live service structured data; verified rendered metadata and valid JSON. Sitemap remains blocked on the public URL above.
+- [x] Complete scoped QA and report in docs/copy-and-search-review.md: 13 public entries at both widths, enquiry navigation/validation, booking controls, 11 passing tests; external search, publication and full submission flows explicitly unverified.

@@ -11,7 +11,7 @@ import { SERVICE_OPTIONS } from "@/lib/site";
 
 const schema = z.object({
   customer_name: z.string().trim().min(1, "Please enter your name").max(100),
-  email: z.string().trim().email("Please enter a valid email").max(255),
+  email: z.string().trim().email("Please enter a valid email address").max(255),
   company: z.string().trim().max(120),
   aircraft_type: z.string().trim().max(120),
   service_received: z.string().trim().min(1, "Please choose the service received").max(160),
@@ -56,7 +56,7 @@ export function ReviewForm() {
     <div className="rounded-lg border bg-card p-10 text-center shadow-elegant">
       <CheckCircle2 className="mx-auto h-12 w-12 text-gold" />
       <h3 className="mt-4 text-3xl font-semibold text-primary">Thank you for your feedback</h3>
-      <p className="mt-3 text-muted-foreground">Your review has been received and will appear once it has been approved.</p>
+      <p className="mt-3 text-muted-foreground">Your review is saved and will appear if approved.</p>
     </div>
   );
 
@@ -70,7 +70,7 @@ export function ReviewForm() {
       <div className="space-y-1.5"><Label htmlFor="r_aircraft">Aircraft type (optional)</Label><Input id="r_aircraft" name="aircraft_type" maxLength={120} /></div>
       <div className="space-y-1.5"><Label htmlFor="service_received">Service received *</Label>
         <select id="service_received" name="service_received" defaultValue="" className="flex h-10 w-full rounded-md border border-input bg-card px-3 text-sm">
-          <option value="">Select…</option>{SERVICE_OPTIONS.map((s) => <option key={s}>{s}</option>)}
+          <option value="">Choose a service</option>{SERVICE_OPTIONS.map((s) => <option key={s}>{s}</option>)}
         </select>{err("service_received")}</div>
       <div className="space-y-1.5"><Label>Star rating *</Label>
         <div className="flex gap-1" role="radiogroup" aria-label="Star rating">
@@ -81,9 +81,9 @@ export function ReviewForm() {
           ))}
         </div>{err("rating")}</div>
       <div className="space-y-1.5 md:col-span-2"><Label htmlFor="body">Your feedback *</Label><Textarea id="body" name="body" rows={5} maxLength={2000} />{err("body")}</div>
-      <div className="md:col-span-2"><Button type="submit" variant="navy" size="xl" disabled={busy}>{busy ? "Submitting…" : "Submit Review"}</Button>
+      <div className="md:col-span-2"><Button type="submit" variant="navy" size="xl" disabled={busy}>{busy ? "Submitting…" : "Submit review"}</Button>
         {errors["form"] && <p className="mt-3 text-sm text-destructive">{errors["form"]}</p>}
-        <p className="mt-3 text-xs text-muted-foreground">All reviews are checked and approved before they are published.</p></div>
+        <p className="mt-3 text-xs text-muted-foreground">Reviews are checked before publication. Your email address is not shown.</p></div>
     </form>
   );
 }

@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { telHref, useSite } from "@/lib/site";
 
-export function CtaBand({ title = "Discuss your TPE 331 engine with a specialist", text = "Tell us about your aircraft, engine and the support you need. We respond to enquiries from the United States and internationally." }: { title?: string; text?: string }) {
+export function CtaBand({ title = "Discuss your TPE 331 engine with a specialist", text = "Describe the issue or the work you have in mind. Include your aircraft and engine details if available." }: { title?: string; text?: string }) {
   const { business } = useSite();
   return (
     <section className="bg-navy text-navy-foreground">

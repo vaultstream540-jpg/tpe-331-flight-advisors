@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Award, GraduationCap, Settings2, Wrench } from "lucide-react";
 import { useSite, COMPLIANCE_NOTE } from "@/lib/site";
 import { IMAGE_LIBRARY, resolveImage } from "@/lib/images";
@@ -8,7 +8,7 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { AircraftExperience } from "@/components/site/AircraftExperience";
 
 export const Route = createFileRoute("/about")({
-  head: () => pageHead("About Us | TPE 331 CONSULTING | 40+ Years Aviation Experience", "FAA A&P licensed professional with 40+ years in aviation, 25 years building and overhauling turboprop engines and 20 years specializing in TPE 331 engines."),
+  head: () => pageHead("About Our Experience | TPE 331 CONSULTING", "40+ years in aviation, 25 years building and overhauling turboprops and 20 years with TPE 331 engines. FAA A&P credentials belong to the individual professional.", { path: "/about", image: IMAGE_LIBRARY.aircraft.src }),
   component: About,
 });
 
@@ -34,7 +34,7 @@ function About() {
       <section className="bg-navy-deep text-navy-foreground">
         <div className="mx-auto max-w-7xl px-5 py-24">
           <p className="eyebrow">Experience & credentials</p>
-          <h2 className="mt-3 text-4xl font-semibold md:text-5xl">Decades of hands-on turboprop knowledge</h2>
+          <h2 className="mt-3 text-4xl font-semibold md:text-5xl">Turboprop experience and qualifications</h2>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {CREDS.map((c) => (
               <div key={c.title} className="rounded-lg border border-navy-foreground/15 bg-navy-foreground/5 p-7">
@@ -48,8 +48,9 @@ function About() {
         </div>
       </section>
       <section className="mx-auto max-w-7xl px-5 py-24">
-        <SectionHeading eyebrow="Our commitment" title="Dependable support. Precision. Safety." intro="Every consultation is approached with the care of someone who has built, overhauled and flown behind these engines for decades, giving owners, operators and buyers clear, honest technical guidance." />
+        <SectionHeading eyebrow="Technical consultation" title="Support for owners, operators and buyers" intro="Consultation covers troubleshooting, engine performance and pre-purchase assessment. The work depends on the aircraft, the issue and the agreed scope." />
       </section>
+      <p className="mx-auto max-w-7xl px-5 pb-8 text-muted-foreground">See the <Link to="/services" className="underline">TPE 331 service details</Link> or <Link to="/contact" className="underline">tell us about your aircraft</Link>.</p>
       <AircraftExperience />
       <CtaBand />
     </>

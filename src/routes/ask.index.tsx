@@ -4,11 +4,7 @@ import { pageHead } from "@/lib/seo";
 import { ensureThread } from "@/lib/qa-threads";
 
 export const Route = createFileRoute("/ask/")({
-  head: () =>
-    pageHead(
-      "Ask a Question | TPE 331 CONSULTING",
-      "Get quick answers about TPE 331 engine consulting, inspections, on-site and remote services, then send an enquiry.",
-    ),
+  head: () => pageHead("TPE 331 Service Questions | TPE 331 CONSULTING", "Ask general questions about TPE 331 consulting services, on-site visits and remote consultations. For aircraft-specific advice, send an enquiry.", { path: "/ask" }),
   component: AskIndex,
 });
 

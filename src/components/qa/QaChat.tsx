@@ -93,8 +93,8 @@ export function QaChat({
                   Ask about our TPE 331 services
                 </h2>
                 <p className="text-sm text-muted-foreground">
-                  Answers come only from the information published on this website. For advice on
-                  your specific aircraft or engine, send an enquiry.
+                  AI answers use this website’s service information and can make mistakes. For advice on
+                  your aircraft or engine, send an enquiry.
                 </p>
               </div>
               <div className="mt-2 flex max-w-xl flex-wrap justify-center gap-2">
