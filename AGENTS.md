@@ -33,3 +33,4 @@ use the editor.
 - Calendar availability and invitations run in server functions; database reservations serialize overlapping bookings and stable event IDs prevent duplicate invitations after uncertain outcomes.
 - Enquiries are saved before a single server-side AI assessment; AI extracts evidence, deterministic rules compute call flags, and a persistent pause guard prevents automated retries after credit or policy failures.
 - The visitor Q&A helper streams from a public server route grounded only in live site content plus published page facts; threads live in browser storage and every answer ends with enquiry/booking buttons, so no visitor data is stored server-side.
+- Keep owner-authored legal notices on separate content routes with a shared document layout and legal-link list so footer navigation and notices stay consistent; describe active data flows without inventing compliance, commercial or retention promises.

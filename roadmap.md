@@ -1,3 +1,9 @@
+# Legal notices and footer
+
+- [x] Add tailored Terms of Service, Privacy Policy and Aviation Advisory Disclaimer based on actual site features and verified business facts.
+- [x] Group legal links in the footer and verify all three pages and navigation on desktop and mobile; routing test and preview checks passed.
+- [ ] Owner/legal review before publication — requires the owner's approval and confirmation of any additional contractual or retention terms.
+
 # Aircraft photography update
 
 - [x] Source and verify Merlin, Twin Commander and MU-2 photographs; prioritize suitable user uploads.

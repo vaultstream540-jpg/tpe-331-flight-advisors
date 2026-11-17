@@ -11,13 +11,16 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AviationDisclaimerRouteImport } from './routes/aviation-disclaimer'
 import { Route as BookRouteImport } from './routes/book'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ExpertiseRouteImport } from './routes/expertise'
 import { Route as OnSiteServicesRouteImport } from './routes/on-site-services'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RemoteConsultationRouteImport } from './routes/remote-consultation'
 import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as AdminSetupRouteImport } from './routes/admin.setup'
@@ -33,6 +36,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AviationDisclaimerRoute = AviationDisclaimerRouteImport.update({
+  id: '/aviation-disclaimer',
+  path: '/aviation-disclaimer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BookRoute = BookRouteImport.update({
@@ -55,6 +63,11 @@ const OnSiteServicesRoute = OnSiteServicesRouteImport.update({
   path: '/on-site-services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RemoteConsultationRoute = RemoteConsultationRouteImport.update({
   id: '/remote-consultation',
   path: '/remote-consultation',
@@ -68,6 +81,11 @@ const ReviewsRoute = ReviewsRouteImport.update({
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -104,13 +122,16 @@ const ApiPublicAskRoute = ApiPublicAskRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/aviation-disclaimer': typeof AviationDisclaimerRoute
   '/book': typeof BookRoute
   '/contact': typeof ContactRoute
   '/expertise': typeof ExpertiseRoute
   '/on-site-services': typeof OnSiteServicesRoute
+  '/privacy': typeof PrivacyRoute
   '/remote-consultation': typeof RemoteConsultationRoute
   '/reviews': typeof ReviewsRoute
   '/services': typeof ServicesRoute
+  '/terms': typeof TermsRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/setup': typeof AdminSetupRoute
   '/ask/$threadId': typeof AskThreadIdRoute
@@ -121,13 +142,16 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/aviation-disclaimer': typeof AviationDisclaimerRoute
   '/book': typeof BookRoute
   '/contact': typeof ContactRoute
   '/expertise': typeof ExpertiseRoute
   '/on-site-services': typeof OnSiteServicesRoute
+  '/privacy': typeof PrivacyRoute
   '/remote-consultation': typeof RemoteConsultationRoute
   '/reviews': typeof ReviewsRoute
   '/services': typeof ServicesRoute
+  '/terms': typeof TermsRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/setup': typeof AdminSetupRoute
   '/ask/$threadId': typeof AskThreadIdRoute
@@ -139,13 +163,16 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/aviation-disclaimer': typeof AviationDisclaimerRoute
   '/book': typeof BookRoute
   '/contact': typeof ContactRoute
   '/expertise': typeof ExpertiseRoute
   '/on-site-services': typeof OnSiteServicesRoute
+  '/privacy': typeof PrivacyRoute
   '/remote-consultation': typeof RemoteConsultationRoute
   '/reviews': typeof ReviewsRoute
   '/services': typeof ServicesRoute
+  '/terms': typeof TermsRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/setup': typeof AdminSetupRoute
   '/ask/$threadId': typeof AskThreadIdRoute
@@ -158,13 +185,16 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/aviation-disclaimer'
     | '/book'
     | '/contact'
     | '/expertise'
     | '/on-site-services'
+    | '/privacy'
     | '/remote-consultation'
     | '/reviews'
     | '/services'
+    | '/terms'
     | '/admin/login'
     | '/admin/setup'
     | '/ask/$threadId'
@@ -175,13 +205,16 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/aviation-disclaimer'
     | '/book'
     | '/contact'
     | '/expertise'
     | '/on-site-services'
+    | '/privacy'
     | '/remote-consultation'
     | '/reviews'
     | '/services'
+    | '/terms'
     | '/admin/login'
     | '/admin/setup'
     | '/ask/$threadId'
@@ -192,13 +225,16 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/aviation-disclaimer'
     | '/book'
     | '/contact'
     | '/expertise'
     | '/on-site-services'
+    | '/privacy'
     | '/remote-consultation'
     | '/reviews'
     | '/services'
+    | '/terms'
     | '/admin/login'
     | '/admin/setup'
     | '/ask/$threadId'
@@ -210,13 +246,16 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AviationDisclaimerRoute: typeof AviationDisclaimerRoute
   BookRoute: typeof BookRoute
   ContactRoute: typeof ContactRoute
   ExpertiseRoute: typeof ExpertiseRoute
   OnSiteServicesRoute: typeof OnSiteServicesRoute
+  PrivacyRoute: typeof PrivacyRoute
   RemoteConsultationRoute: typeof RemoteConsultationRoute
   ReviewsRoute: typeof ReviewsRoute
   ServicesRoute: typeof ServicesRoute
+  TermsRoute: typeof TermsRoute
   AdminLoginRoute: typeof AdminLoginRoute
   AdminSetupRoute: typeof AdminSetupRoute
   AskThreadIdRoute: typeof AskThreadIdRoute
@@ -239,6 +278,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aviation-disclaimer': {
+      id: '/aviation-disclaimer'
+      path: '/aviation-disclaimer'
+      fullPath: '/aviation-disclaimer'
+      preLoaderRoute: typeof AviationDisclaimerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/book': {
@@ -269,6 +315,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OnSiteServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/remote-consultation': {
       id: '/remote-consultation'
       path: '/remote-consultation'
@@ -288,6 +341,13 @@ declare module '@tanstack/react-router' {
       path: '/services'
       fullPath: '/services'
       preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -338,13 +398,16 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AviationDisclaimerRoute: AviationDisclaimerRoute,
   BookRoute: BookRoute,
   ContactRoute: ContactRoute,
   ExpertiseRoute: ExpertiseRoute,
   OnSiteServicesRoute: OnSiteServicesRoute,
+  PrivacyRoute: PrivacyRoute,
   RemoteConsultationRoute: RemoteConsultationRoute,
   ReviewsRoute: ReviewsRoute,
   ServicesRoute: ServicesRoute,
+  TermsRoute: TermsRoute,
   AdminLoginRoute: AdminLoginRoute,
   AdminSetupRoute: AdminSetupRoute,
   AskThreadIdRoute: AskThreadIdRoute,

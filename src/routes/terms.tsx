@@ -1,0 +1,22 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { LegalPage } from "@/components/site/LegalPage";
+import { pageHead } from "@/lib/seo";
+
+export const Route = createFileRoute("/terms")({
+  head: () => pageHead("Terms of Service | TPE 331 CONSULTING", "Website and consultation terms for TPE 331 CONSULTING, including service scope, appointment requests and agreed on-site travel expenses."),
+  component: TermsPage,
+});
+
+function TermsPage() {
+  return (
+    <LegalPage title="Terms of Service" intro="These terms explain the use of our website and how consultation requests are handled. Any separately agreed service scope and commercial terms should be read alongside them.">
+      <section><h2>Website information and service enquiries</h2><p>TPE 331 CONSULTING provides specialist technical consultation for TPE 331 turboprop engines and the aircraft they power. Website descriptions are general information, not an aircraft-specific assessment or authorization to carry out maintenance.</p><p>Submitting an enquiry does not confirm a service engagement, a price or a commitment to attend an aircraft. The work requested, suitability, timing and applicable charges need to be discussed directly before work begins.</p></section>
+      <section><h2>Appointments and remote consultation</h2><p>The booking page offers available 30- or 60-minute appointments in Eastern time. A confirmed booking reserves a consultation time; it does not establish the scope or price of additional technical work. Check the confirmation and calendar invitation for the appointment details and Google Meet link.</p><p>Contact us if you need to change or cancel an appointment, or if confirmation is uncertain. Remote consultation depends on the records, observations and information available and may require an on-site examination before a conclusion can be reached.</p></section>
+      <section><h2>Service scope and travel expenses</h2><p>Scope, fees and any applicable payment or cancellation arrangements must be agreed directly for the engagement. No fee is established by this website.</p><p>For on-site services, travel, accommodation and other applicable expenses are the customer's responsibility. All applicable expenses must be discussed and agreed before travel arrangements are made.</p></section>
+      <section><h2>Information you provide</h2><p>Provide accurate contact information, aircraft and engine details, records and a clear description of the issue or requested service. Tell us about missing records, uncertainty or changes that could affect an assessment. Share only information you are authorized to provide, and do not send passwords, payment-card details or unnecessary sensitive personal information.</p></section>
+      <section><h2>Aviation safety and professional authority</h2><p>The FAA Airframe and Powerplant (A&amp;P) certificate belongs to the individual professional. TPE 331 CONSULTING is not an FAA-certificated repair station. Maintenance and inspection services are subject to applicable FAA regulations, authorizations and maintenance requirements.</p><p>Read the <Link to="/aviation-disclaimer">Aviation Advisory Disclaimer</Link> for the limits of website information, remote advice and pre-purchase consultation.</p></section>
+      <section><h2>Q&amp;A helper and customer reviews</h2><p>The website Q&amp;A helper uses AI to answer general questions from published service information. Answers can contain errors and are not maintenance instructions, an airworthiness determination or a substitute for direct professional consultation.</p><p>Reviews should describe your genuine service experience. Submitted reviews are held for approval before publication. A published review may show your name, company, aircraft type, service, rating, feedback and date; your review email address is not displayed. Do not include another person's private information or material you do not have permission to share.</p></section>
+      <section><h2>Responsible use and external services</h2><p>Do not use this website to submit spam, misleading requests or unlawful content, attempt unauthorized access, or disrupt its operation. Google Calendar, Google Meet and other external services operate under their own terms. Website and third-party availability can vary.</p><p>Our <Link to="/privacy">Privacy Policy</Link> describes how information is handled when you use these features.</p></section>
+    </LegalPage>
+  );
+}
