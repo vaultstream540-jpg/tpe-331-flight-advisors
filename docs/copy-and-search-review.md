@@ -83,7 +83,7 @@ The owner should confirm any response-time commitment, commercial/cancellation t
 ### Recommendations and remaining actions
 - Owner/legal review, explicit publication approval and a primary public domain are still needed. Sitemap creation and the robots Sitemap directive remain deferred until that public address exists.
 - Submit the sitemap in Google Search Console after publication and request a fresh SEO scan; the stored findings are stale.
-- The existing floating question button can cover text near the bottom edge of a phone screen, and desktop navigation is dense. These presentation issues were observed but left unchanged because this brief prohibits redesign.
+- Final visual review found the floating question button covering phone text and the consultation button. It now sits in normal page flow on phones, with its desktop placement unchanged. Desktop navigation is dense; it was left unchanged because this brief prohibits redesign.
 - Keep all aviation limits and provider disclosures. Do not add promises about prices, response time or retention without owner confirmation.
 
 ## Final titles and descriptions
