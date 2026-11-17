@@ -1,5 +1,8 @@
 # Refined Aviation Heritage
 
+- [x] Refine mobile credentials spacing, responsive icons and values, advisory-card padding and frames; remove mobile hero/ribbon overlap without changing content or links.
+- [x] Checked all six credentials and every advisory card at 320, 375, 430, 768 and 1280px, including each service-request path to the preselected contact form. Confirmed clean mobile hero transition and menu navigation; reduced the phone headline to prevent clipping at 320px. All 18 tests passed and preview build is clean.
+
 - [x] Refine shared ivory surfaces, gold hairlines, hero vignette, framed advisory cards with Roman numerals and the six-item credentials ribbon; preserve original logo, photographs, wording and eight menu links.
 - [x] Verified all 13 public pages at 1280px and 430px, images and metadata, all eight menu clicks and all five advisory cards through service preselection on the contact page; no overflow or page errors. All 18 tests passed and preview build is clean.
 

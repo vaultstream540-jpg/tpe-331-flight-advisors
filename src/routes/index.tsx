@@ -33,9 +33,9 @@ function Home() {
       <section className="relative isolate overflow-hidden bg-navy-deep text-navy-foreground">
         <img src={hero.src} alt={hero.alt} className="absolute inset-x-0 top-0 -z-10 h-auto w-full" width={1290} height={716} fetchPriority="high" />
         <div className="absolute inset-0 -z-10 bg-hero-overlay" />
-        <div className="mx-auto flex max-w-7xl flex-col justify-end px-5 pb-16 pt-72 md:min-h-[780px] md:pb-24 md:pt-96">
+        <div className="mx-auto flex max-w-7xl flex-col justify-end px-5 pb-10 pt-72 md:min-h-[780px] md:pb-24 md:pt-96">
           <p className="eyebrow animate-rise">Expertise. Precision. Aviation Excellence.</p>
-          <h1 className="mt-5 animate-rise text-5xl font-semibold tracking-wide md:text-7xl">{home.heading || "TPE 331 CONSULTING"}</h1>
+          <h1 className="mt-5 animate-rise text-4xl font-semibold sm:text-5xl md:text-7xl">{home.heading || "TPE 331 CONSULTING"}</h1>
           <p className="mt-5 max-w-3xl animate-rise font-display text-2xl leading-snug text-navy-foreground/95 md:text-3xl">{home.headline}</p>
           <p className="mt-5 max-w-2xl animate-rise text-silver">{home.supporting}</p>
           <div className="mt-9 flex animate-rise flex-wrap gap-3">
@@ -48,31 +48,31 @@ function Home() {
       </section>
 
       {sections.show_highlights && (
-        <section className="relative z-10 px-5" aria-label="Professional credentials">
-          <div className="mx-auto -mt-6 grid max-w-7xl grid-cols-2 gap-px border bg-border shadow-elegant md:-mt-8 md:grid-cols-3 lg:grid-cols-6">
+        <section className="relative z-10 px-5 pt-6 md:pt-0" aria-label="Professional credentials">
+          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px border bg-border shadow-elegant md:-mt-8 md:grid-cols-3 lg:grid-cols-6">
             {HIGHLIGHTS.map((h) => (
-              <div key={h.text} className="bg-card px-4 py-7 text-center">
-                <h.icon className="mx-auto h-5 w-5 text-gold" strokeWidth={1.25} />
-                <p className="mt-3 font-display text-3xl font-semibold text-primary">{h.big}</p>
-                <p className="mt-1 text-xs leading-snug text-muted-foreground">{h.text}</p>
+              <div key={h.text} className="min-w-0 bg-card px-3 py-5 text-center sm:px-4 md:py-7">
+                <h.icon className="mx-auto h-4 w-4 text-gold md:h-5 md:w-5" strokeWidth={1.25} />
+                <p className="mt-2 whitespace-nowrap font-display text-2xl font-semibold text-primary md:mt-3 md:text-3xl">{h.big}</p>
+                <p className="mx-auto mt-2 max-w-48 text-xs leading-relaxed text-muted-foreground">{h.text}</p>
               </div>
             ))}
           </div>
         </section>
       )}
 
-      <section className="mx-auto max-w-7xl px-5 py-24">
+      <section className="mx-auto max-w-7xl px-5 py-14 md:py-24">
         <div className="flex flex-wrap items-end justify-between gap-6 border-b pb-7">
           <SectionHeading eyebrow="What we do" title="Specialist support for TPE 331 engines" />
           <Button asChild variant="link"><Link to="/services">All services <ArrowRight /></Link></Button>
         </div>
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-5 md:mt-12 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
           {categories.slice(0, 6).map((c, i) => {
             const img = resolveImage(c.image_key, "engine");
             return (
-              <Link key={c.id} to="/services" hash={c.id} className="group heritage-frame overflow-hidden rounded-sm border bg-card transition-colors hover:border-deep-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              <Link key={c.id} to="/services" hash={c.id} className="group heritage-frame heritage-mobile-frame block min-w-0 overflow-hidden rounded-sm border bg-card transition-colors hover:border-deep-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 <div className="aspect-[16/10] overflow-hidden"><img src={img.src} alt={img.alt} loading="lazy" width={1600} height={1072} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" /></div>
-                <div className="px-7 pb-8 pt-6"><span aria-hidden="true" className="mb-3 block font-display text-2xl text-deep-gold">{["I", "II", "III", "IV", "V", "VI"][i]}.</span><h3 className="text-2xl font-semibold text-primary">{c.title}</h3><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{c.description}</p></div>
+                <div className="px-5 py-6 md:px-7 md:pb-8"><span aria-hidden="true" className="mb-3 block font-display text-2xl leading-none text-deep-gold">{["I", "II", "III", "IV", "V", "VI"][i]}.</span><h3 className="text-2xl font-semibold leading-snug text-primary">{c.title}</h3><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{c.description}</p></div>
               </Link>
             );
           })}
