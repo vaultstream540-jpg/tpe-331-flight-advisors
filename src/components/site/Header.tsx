@@ -15,27 +15,21 @@ export const NAV = [
   { to: "/contact", label: "Contact Us" },
 ] as const;
 
-const HEADER_NAV = [
-  { to: "/services", label: "Services" },
-  { to: "/about", label: "About" },
-  { to: "/expertise", label: "Insights" },
-  { to: "/contact", label: "Contact" },
-] as const;
-
 export function Header() {
   const [open, setOpen] = useState(false);
   const { business } = useSite();
   return (
-    <header className="sticky top-0 z-50 border-b-[0.5px] border-gold/30 bg-navy-deep text-navy-foreground">
+    <header className="sticky top-0 z-50 border-b border-navy-foreground/10 bg-navy-deep/95 text-navy-foreground backdrop-blur">
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-5 py-3">
         <Link to="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-          <span className="leading-tight text-gold">
-            <span className="block font-display text-3xl font-medium">TPE 331</span>
-            <span className="mt-1 block text-[0.6rem] uppercase tracking-[3px]">Consulting</span>
+          <span className="grid h-10 w-10 place-items-center rounded-sm border border-gold/60 font-display text-lg font-semibold text-gold">331</span>
+          <span className="leading-tight">
+            <span className="block font-display text-xl font-semibold tracking-wide">TPE 331 CONSULTING</span>
+            <span className="hidden text-[0.65rem] uppercase tracking-[0.25em] text-silver sm:block">Sebastian, Florida</span>
           </span>
         </Link>
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
-          {HEADER_NAV.map((n) => (
+        <nav className="hidden items-center gap-1 xl:flex" aria-label="Main">
+          {NAV.map((n) => (
             <Link key={n.to} to={n.to} activeOptions={{ exact: true }}
               className="rounded px-2.5 py-2 text-[0.8rem] font-medium text-silver transition-colors hover:text-navy-foreground data-[status=active]:text-gold">
               {n.label}
@@ -43,16 +37,16 @@ export function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <a href={telHref(business.phone)} aria-label={`Call ${business.phone}`} className="hidden items-center gap-2 text-sm text-silver hover:text-gold xl:flex"><Phone className="h-4 w-4" />{business.phone}</a>
+          <a href={telHref(business.phone)} className="hidden items-center gap-2 text-sm text-silver hover:text-gold lg:flex"><Phone className="h-4 w-4" />{business.phone}</a>
           <Button asChild variant="gold" size="sm" className="hidden sm:inline-flex"><Link to="/contact">Request Consultation</Link></Button>
-          <Button variant="ghost" size="icon" className="lg:hidden hover:bg-navy hover:text-gold" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
+          <button className="rounded p-2 xl:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </Button>
+          </button>
         </div>
       </div>
       {open && (
-        <nav className="animate-rise border-t border-gold/30 px-5 pb-6 lg:hidden" aria-label="Mobile">
-          {HEADER_NAV.map((n) => (
+        <nav className="animate-rise border-t border-navy-foreground/10 px-5 pb-6 xl:hidden" aria-label="Mobile">
+          {NAV.map((n) => (
             <Link key={n.to} to={n.to} activeOptions={{ exact: true }} onClick={() => setOpen(false)}
               className="block border-b border-navy-foreground/10 py-3.5 text-base text-silver data-[status=active]:text-gold">{n.label}</Link>
           ))}

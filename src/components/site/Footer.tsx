@@ -11,8 +11,8 @@ export function Footer() {
     <footer className="bg-navy-deep text-silver">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 md:grid-cols-2 xl:grid-cols-[1.2fr_1fr_0.9fr_1fr]">
         <div>
-          <Link to="/" className="inline-block text-gold"><span className="block font-display text-4xl font-normal">TPE 331</span><span className="mt-2 block text-[0.65rem] uppercase tracking-[3px]">Consulting</span></Link>
-          <p className="mt-5 text-sm text-silver">{business.tagline}</p>
+          <p className="font-display text-2xl font-semibold text-navy-foreground">{business.name}</p>
+          <p className="mt-2 text-gold">{business.tagline}</p>
           <p className="mt-5 text-sm leading-relaxed">TPE 331 engine consultation for aircraft owners, operators and prospective buyers in the United States and internationally.</p>
         </div>
         <nav aria-label="Footer website">
@@ -39,7 +39,7 @@ export function Footer() {
           )}
         </div>
       </div>
-      <div className="border-t-[0.5px] border-gold/30">
+      <div className="border-t border-navy-foreground/10">
         <div className="mx-auto max-w-7xl px-5 py-6 text-xs leading-relaxed text-silver/70">
           <p>{COMPLIANCE_NOTE}</p>
           <p className="mt-3">© {new Date().getFullYear()} {business.name}. All rights reserved.</p>

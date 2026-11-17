@@ -1,4 +1,9 @@
-# Luxury homepage
+# Restore previous design
+
+- [x] Restore the pre-luxury homepage, original logo, full menu, teal/citrus palette and form presentation without changing stored customer data.
+- [x] Check the restored homepage and all eight navigation destinations on phone and desktop; enquiry validation passed, no page errors or overflow, all 18 tests passed and preview build is clean.
+
+# Luxury homepage (rejected by owner)
 
 - [x] Create the editorial navy-and-gold homepage, refined navigation, four service cards, aircraft story, verified credentials and compact working enquiry form. Published reviews supply the quote; without one, show the firm's approach rather than invent testimony.
 - [x] Verify phone and desktop layout, four-field form, image loading, mobile Insights navigation and a real enquiry submission; confirmed saved record and removed the test enquiry. All 18 tests passed and preview build is clean.
