@@ -1,3 +1,8 @@
+# Website color refresh
+
+- [x] Replace the navy-heavy palette with deep teal, crisp white, silver and bright citrus accents; preserved layout, photography and functionality.
+- [x] Verify all 13 public pages and both private sign-in/setup pages at 1280px and 430px; images, navigation, enquiry validation and booking length checked; 11 tests passed. Corrected accent contrast on light backgrounds. Private signed-in dashboard uses the shared palette but was not exercised in this color-only pass.
+
 # Natural punctuation cleanup
 
 - [x] Replace long dashes in website copy, metadata, booking invitations and helper wording; cleaned saved service description and checked all 13 public pages at desktop and mobile widths. Eight related tests passed.

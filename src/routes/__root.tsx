@@ -87,7 +87,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "TPE 331 CONSULTING | TPE 331 Engine Technical Consultation" },
       { name: "description", content: "Specialist TPE 331 turboprop engine consulting, troubleshooting, inspections and pre-purchase technical consultation from Sebastian, Florida." },
       { name: "author", content: "TPE 331 CONSULTING" },
-      { name: "theme-color", content: "#0f1a33" },
+      { name: "theme-color", content: "oklch(0.235 0.035 190)" },
       { property: "og:site_name", content: "TPE 331 CONSULTING" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
