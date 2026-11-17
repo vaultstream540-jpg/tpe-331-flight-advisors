@@ -17,6 +17,9 @@
 
 # Search visibility review (Google + AI search)
 
+- [x] Connect STREAM's Google Search Console account and verify access; Google returned no existing properties.
+- [ ] Verify the website in Google Search Console and submit its sitemap; blocked until the owner publishes the site at a public URL. Resume with META verification and sitemap preparation for that published origin.
+
 - [x] Run SEO foundations scan and read findings — titles, descriptions, social previews, icon, viewport all pass.
 - [x] Fix on-page issues — created public/robots.txt (allow all, disallow /admin); finding marked fixed.
 - [x] Keyword research: what the site could realistically rank for (Semrush, US market).
