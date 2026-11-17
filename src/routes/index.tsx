@@ -8,6 +8,7 @@ import { pageHead } from "@/lib/seo";
 import { SectionHeading } from "@/components/site/PageHero";
 import { ReviewCard } from "@/components/site/ReviewCard";
 import { CtaBand } from "@/components/site/CtaBand";
+import { AdvisoryCarousel } from "@/components/site/AdvisoryCarousel";
 
 export const Route = createFileRoute("/")({
   head: () => pageHead("TPE 331 Engine Consulting | TPE 331 CONSULTING", "TPE 331 troubleshooting, adjustments, rigging, inspections and pre-purchase consultation. Based in Sebastian, Florida, serving US and international customers.", { path: "/", image: IMAGE_LIBRARY.merlin.src, schemas: [{ "@context": "https://schema.org", "@type": "WebSite", name: "TPE 331 CONSULTING", description: "Technical consultation for TPE 331 engines and the aircraft they power.", inLanguage: "en-US" }] }),
@@ -66,7 +67,7 @@ function Home() {
           <SectionHeading eyebrow="What we do" title="Specialist support for TPE 331 engines" />
           <Button asChild variant="link"><Link to="/services">All services <ArrowRight /></Link></Button>
         </div>
-        <div className="mt-8 grid gap-5 md:mt-12 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+        <AdvisoryCarousel labels={categories.slice(0, 6).map((category) => category.title)}>
           {categories.slice(0, 6).map((c, i) => {
             const img = resolveImage(c.image_key, "engine");
             return (
@@ -76,7 +77,7 @@ function Home() {
               </Link>
             );
           })}
-        </div>
+        </AdvisoryCarousel>
       </section>
 
       <section className="bg-secondary">

@@ -124,6 +124,8 @@ main .text-navy-foreground a.text-gold { color: var(--gold); }
 @media (width < 48rem) {
   .heritage-mobile-frame::after { inset: 5px; }
 }
+.advisory-track { scrollbar-width: none; }
+.advisory-track::-webkit-scrollbar { display: none; }
 @utility gold-rule {
   display: block; width: 3.5rem; height: 1px; background-color: var(--gold);
 }

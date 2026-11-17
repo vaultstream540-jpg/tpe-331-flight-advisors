@@ -35,3 +35,4 @@ use the editor.
 - The visitor Q&A helper streams from a public server route grounded only in live site content plus published page facts; threads live in browser storage and every answer ends with enquiry/booking buttons, so no visitor data is stored server-side.
 - Keep content-page canonical and social metadata in the shared pageHead helper with leaf paths and matching cover images; this prevents conflicting page identities while preserving future domain changes.
 - Keep owner-authored legal notices on separate content routes with a shared document layout and legal-link list so footer navigation and notices stay consistent; describe active data flows without inventing compliance, commercial or retention promises.
+- Keep homepage advisory navigation in a browser-enhanced scroll-snap wrapper around the live category cards; derive controls from those cards so mobile browsing and desktop grids stay in sync without duplicating content.

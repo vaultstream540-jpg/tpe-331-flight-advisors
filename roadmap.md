@@ -1,5 +1,8 @@
 # Refined Aviation Heritage
 
+- [x] Add mobile scroll-snap advisory browsing, Roman numeral indicators, active gold state, previous/next arrows and reduced-motion-aware scrolling while preserving the desktop grid.
+- [x] Verified all five indicator taps, previous/next boundaries, real touch swipes, keyboard browsing and reduced motion at 320px and 430px; retained desktop grids at 768px and 1280px and checked every card through service preselection on Contact. All 18 tests passed and preview build is clean.
+
 - [x] Refine mobile credentials spacing, responsive icons and values, advisory-card padding and frames; remove mobile hero/ribbon overlap without changing content or links.
 - [x] Checked all six credentials and every advisory card at 320, 375, 430, 768 and 1280px, including each service-request path to the preselected contact form. Confirmed clean mobile hero transition and menu navigation; reduced the phone headline to prevent clipping at 320px. All 18 tests passed and preview build is clean.
 
