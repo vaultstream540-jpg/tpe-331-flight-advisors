@@ -27,8 +27,8 @@ function Services() {
                 <img src={img.src} alt={img.alt} loading="lazy" width={1600} height={1072} className="aspect-[4/3] w-full rounded-lg object-cover shadow-elegant" />
               </div>
               <div>
-                <p className="eyebrow">Category {String(i + 1).padStart(2, "0")}</p>
-                <h2 className="mt-3 text-3xl font-semibold uppercase tracking-wide text-primary md:text-4xl">{c.title}</h2>
+                <p className="font-display text-3xl text-deep-gold" aria-label={`Category ${i + 1}`}>{["I", "II", "III", "IV", "V", "VI"][i] ?? String(i + 1)}.</p>
+                <h2 className="mt-3 text-3xl font-semibold text-primary md:text-4xl">{c.title}</h2>
                 <span className="gold-rule mt-5" />
                 {c.description && <p className="mt-5 text-muted-foreground">{c.description}</p>}
                 <ul className="mt-6 space-y-3">

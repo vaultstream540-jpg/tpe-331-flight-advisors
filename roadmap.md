@@ -1,3 +1,8 @@
+# Refined Aviation Heritage
+
+- [x] Refine shared ivory surfaces, gold hairlines, hero vignette, framed advisory cards with Roman numerals and the six-item credentials ribbon; preserve original logo, photographs, wording and eight menu links.
+- [x] Verified all 13 public pages at 1280px and 430px, images and metadata, all eight menu clicks and all five advisory cards through service preselection on the contact page; no overflow or page errors. All 18 tests passed and preview build is clean.
+
 # Original layout with luxury colors
 
 - [x] Apply midnight navy, champagne gold and warm ivory while preserving the original homepage, logo, all eight menu items and all page content; arrange desktop navigation on its own row.

@@ -5,7 +5,7 @@ export type PublicReview = { id: string; customer_name: string; company: string 
 
 export function ReviewCard({ r }: { r: PublicReview }) {
   return (
-    <article className="flex h-full flex-col rounded-lg border bg-card p-7 shadow-elegant">
+    <article className="heritage-frame flex h-full flex-col rounded-sm border bg-card p-7">
       <div className="flex items-center justify-between"><Stars value={r.rating} /><Quote className="h-6 w-6 text-gold/50" /></div>
       <p className="mt-5 flex-1 leading-relaxed text-foreground/85">“{r.body}”</p>
       <div className="mt-6 border-t pt-4">

@@ -45,7 +45,7 @@ export function Header() {
         ))}
       </nav>
       {open && (
-        <nav className="animate-rise border-t border-gold/20 px-5 pb-6 md:hidden" aria-label="Mobile">
+        <nav className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-gold/20 px-5 pb-6 md:hidden" aria-label="Mobile">
           {NAV.map((n) => (
             <Link key={n.to} to={n.to} activeOptions={{ exact: true }} onClick={() => setOpen(false)}
               className="block border-b border-navy-foreground/10 py-3.5 text-base text-silver data-[status=active]:text-gold">{n.label}</Link>
