@@ -1,3 +1,8 @@
+# Original layout with luxury colors
+
+- [x] Apply midnight navy, champagne gold and warm ivory while preserving the original homepage, logo, all eight menu items and all page content; arrange desktop navigation on its own row.
+- [x] Checked all eight destinations on phone and desktop, mobile menu opening/closing and consultation navigation; no overflow or page errors, all 18 tests passed and preview build is clean.
+
 # Restore previous design
 
 - [x] Restore the pre-luxury homepage, original logo, full menu, teal/citrus palette and form presentation without changing stored customer data.

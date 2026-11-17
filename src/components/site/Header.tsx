@@ -28,24 +28,24 @@ export function Header() {
             <span className="hidden text-[0.65rem] uppercase tracking-[0.25em] text-silver sm:block">Sebastian, Florida</span>
           </span>
         </Link>
-        <nav className="hidden items-center gap-1 xl:flex" aria-label="Main">
-          {NAV.map((n) => (
-            <Link key={n.to} to={n.to} activeOptions={{ exact: true }}
-              className="rounded px-2.5 py-2 text-[0.8rem] font-medium text-silver transition-colors hover:text-navy-foreground data-[status=active]:text-gold">
-              {n.label}
-            </Link>
-          ))}
-        </nav>
         <div className="flex items-center gap-2">
           <a href={telHref(business.phone)} className="hidden items-center gap-2 text-sm text-silver hover:text-gold lg:flex"><Phone className="h-4 w-4" />{business.phone}</a>
           <Button asChild variant="gold" size="sm" className="hidden sm:inline-flex"><Link to="/contact">Request Consultation</Link></Button>
-          <button className="rounded p-2 xl:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
+          <Button variant="ghost" size="icon" className="hover:bg-navy-foreground/10 hover:text-gold md:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+          </Button>
         </div>
       </div>
+      <nav className="mx-auto hidden max-w-7xl flex-wrap items-center justify-between gap-x-2 border-t border-gold/20 px-5 py-2 md:flex" aria-label="Main">
+        {NAV.map((n) => (
+          <Link key={n.to} to={n.to} activeOptions={{ exact: true }}
+            className="rounded px-2 py-2 text-[0.8rem] font-medium text-silver transition-colors hover:text-gold data-[status=active]:text-gold">
+            {n.label}
+          </Link>
+        ))}
+      </nav>
       {open && (
-        <nav className="animate-rise border-t border-navy-foreground/10 px-5 pb-6 xl:hidden" aria-label="Mobile">
+        <nav className="animate-rise border-t border-gold/20 px-5 pb-6 md:hidden" aria-label="Mobile">
           {NAV.map((n) => (
             <Link key={n.to} to={n.to} activeOptions={{ exact: true }} onClick={() => setOpen(false)}
               className="block border-b border-navy-foreground/10 py-3.5 text-base text-silver data-[status=active]:text-gold">{n.label}</Link>
