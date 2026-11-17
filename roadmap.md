@@ -1,3 +1,8 @@
+# Luxury homepage
+
+- [x] Create the editorial navy-and-gold homepage, refined navigation, four service cards, aircraft story, verified credentials and compact working enquiry form. Published reviews supply the quote; without one, show the firm's approach rather than invent testimony.
+- [x] Verify phone and desktop layout, four-field form, image loading, mobile Insights navigation and a real enquiry submission; confirmed saved record and removed the test enquiry. All 18 tests passed and preview build is clean.
+
 # Website color refresh
 
 - [x] Replace the navy-heavy palette with deep teal, crisp white, silver and bright citrus accents; preserved layout, photography and functionality.

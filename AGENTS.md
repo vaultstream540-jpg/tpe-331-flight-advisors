@@ -35,3 +35,5 @@ use the editor.
 - The visitor Q&A helper streams from a public server route grounded only in live site content plus published page facts; threads live in browser storage and every answer ends with enquiry/booking buttons, so no visitor data is stored server-side.
 - Keep content-page canonical and social metadata in the shared pageHead helper with leaf paths and matching cover images; this prevents conflicting page identities while preserving future domain changes.
 - Keep owner-authored legal notices on separate content routes with a shared document layout and legal-link list so footer navigation and notices stay consistent; describe active data flows without inventing compliance, commercial or retention promises.
+- The homepage uses a compact variant of the shared enquiry form and only published reviews; reuse the existing submission path and never fabricate testimonials.
+- Scroll reveals use a shared progressively enhanced observer with reduced-motion support so content remains accessible without animation.
