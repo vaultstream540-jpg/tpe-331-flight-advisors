@@ -8,7 +8,7 @@ export function Footer() {
   const { business } = useSite();
   const socials = Object.entries(business.socials ?? {}).filter(([, v]) => v);
   return (
-    <footer className="bg-navy-deep text-silver">
+    <footer className="ask-launcher-clearance bg-navy-deep text-silver">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 md:grid-cols-2 xl:grid-cols-[1.2fr_1fr_0.9fr_1fr]">
         <div>
           <p className="font-display text-2xl font-semibold text-navy-foreground">{business.name}</p>

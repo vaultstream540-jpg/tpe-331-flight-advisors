@@ -126,6 +126,18 @@ main .text-navy-foreground a.text-gold { color: var(--gold); }
 }
 .advisory-track { scrollbar-width: none; }
 .advisory-track::-webkit-scrollbar { display: none; }
+.ask-launcher {
+  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  right: calc(1rem + env(safe-area-inset-right, 0px));
+}
+.ask-launcher-clearance {
+  padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+}
+.ask-launcher:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--navy);
+}
 .advisory-focus:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
