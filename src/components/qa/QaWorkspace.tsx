@@ -112,6 +112,9 @@ export function QaWorkspace({ threadId }: { threadId: string }) {
             </h1>
           </div>
           <div className="flex shrink-0 items-center gap-2">
+            <Button asChild variant="outline" size="sm" className="min-h-11 advisory-focus">
+              <Link to="/">Back to site</Link>
+            </Button>
             {sorted.length > 1 && (
               <select
                 aria-label="Saved questions"

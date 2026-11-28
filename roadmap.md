@@ -1,3 +1,8 @@
+# Floating Q&A chat
+
+- [x] Add desktop corner popup and mobile drawer with close/back controls, persistent conversations, safe-area spacing and accessible focus handling.
+- [x] Verified real answers and enquiry/booking buttons at 320px, 430px and 1280px; closing/reopening preserves conversation and page position, Escape restores launcher focus, and all 19 tests pass.
+
 # Refined Aviation Heritage
 
 - [x] Use auto scrolling and immediate active indicators/announcements for reduced motion; disable advisory hover transforms, zooms, animations and transitions without removing focus outlines.

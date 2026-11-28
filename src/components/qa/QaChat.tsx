@@ -22,6 +22,7 @@ import { Suggestion, Suggestions } from "@/components/ai-elements/suggestion";
 import { Button } from "@/components/ui/button";
 import { MAX_QUESTION_CHARS } from "@/lib/qa-messages";
 import emblem from "@/assets/qa-emblem.png";
+import { cn } from "@/lib/utils";
 
 const STARTERS = [
   "What TPE 331 services do you offer?",
@@ -53,10 +54,12 @@ export function QaChat({
   threadId,
   initialMessages,
   onMessages,
+  compact = false,
 }: {
   threadId: string;
   initialMessages: UIMessage[];
   onMessages: (messages: UIMessage[]) => void;
+  compact?: boolean;
 }) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const { messages, sendMessage, status, stop, error, regenerate } = useChat({
@@ -66,12 +69,12 @@ export function QaChat({
   });
 
   useEffect(() => {
-    if (status === "ready" || status === "error" || status === "submitted") onMessages(messages);
+    onMessages(messages);
   }, [messages, status, onMessages]);
 
   useEffect(() => {
-    if (status === "ready" || status === "error") textareaRef.current?.focus();
-  }, [status, threadId]);
+    if (!compact && (status === "ready" || status === "error")) textareaRef.current?.focus();
+  }, [status, threadId, compact]);
 
   const busy = status === "submitted" || status === "streaming";
   const ask = (text: string) => {
@@ -83,13 +86,13 @@ export function QaChat({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <Conversation className="min-h-0">
-        <ConversationContent className="mx-auto w-full max-w-3xl gap-6 px-4 py-6 sm:px-6">
+      <Conversation className="min-h-0" initial={compact ? (initialMessages.length ? "instant" : false) : "smooth"} resize={compact ? "instant" : "smooth"}>
+        <ConversationContent className={cn("mx-auto w-full max-w-3xl gap-6 px-4 py-6 sm:px-6", compact && "gap-4 px-4 py-4 sm:px-4")}>
           {messages.length === 0 ? (
-            <ConversationEmptyState className="py-10">
-              <img src={emblem} alt="" width={72} height={72} className="h-18 w-18" />
+            <ConversationEmptyState className={cn("py-10", compact && "px-0 py-2")}>
+              <img src={emblem} alt="" width={72} height={72} className={cn("h-18 w-18", compact && "h-12 w-12")} />
               <div className="max-w-md space-y-2">
-                <h2 className="font-display text-3xl font-semibold text-navy">
+                <h2 className={cn("font-display text-3xl font-semibold text-navy", compact && "text-2xl")}>
                   Ask about our TPE 331 services
                 </h2>
                 <p className="text-sm text-muted-foreground">
@@ -103,7 +106,7 @@ export function QaChat({
                     key={s}
                     suggestion={s}
                     onClick={ask}
-                    className="h-auto whitespace-normal py-2 text-left"
+                    className="h-auto min-h-11 whitespace-normal py-2 text-left"
                   />
                 ))}
               </div>
@@ -159,9 +162,9 @@ export function QaChat({
         </ConversationContent>
         <ConversationScrollButton />
       </Conversation>
-      <div className="border-t border-border bg-background/95 px-4 pb-4 pt-3 sm:px-6">
+      <div className={cn("shrink-0 border-t border-border bg-background/95 px-4 pb-4 pt-3 sm:px-6", compact && "qa-composer sm:px-4")}>
         <div className="mx-auto w-full max-w-3xl">
-          {messages.length > 0 && !busy && (
+          {messages.length > 0 && !busy && !compact && (
             <Suggestions className="mb-2">
               {STARTERS.slice(0, 3).map((s) => (
                 <Suggestion key={s} suggestion={s} onClick={ask} />
@@ -171,7 +174,7 @@ export function QaChat({
           <PromptInput onSubmit={handleSubmit} className="rounded-lg bg-card shadow-elegant">
             <PromptInputTextarea
               ref={textareaRef}
-              autoFocus
+              autoFocus={!compact}
               maxLength={MAX_QUESTION_CHARS}
               placeholder="Ask about TPE 331 services, inspections, on-site visits…"
               aria-label="Your question"
